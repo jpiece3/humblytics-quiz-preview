@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Content Strategy - Humblytics</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: #ffffff; color: #0d0d0d; line-height: 1.6; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+  .back-link { display: inline-block; font-size: 14px; color: #ff7a03; text-decoration: none; margin-bottom: 24px; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 16px; }
+  h3 { font-size: 20px; font-weight: 600; margin: 24px 0 12px; }
+  h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subtitle { font-size: 18px; color: #5f5f5f; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid #eeeeee; margin: 40px 0; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .pillar-card { background: #fafafa; border: 1px solid #eeeeee; border-radius: 8px; padding: 20px; }
+  .pillar-card h4 { color: #ff7a03; margin-bottom: 8px; }
+  .pillar-card p { font-size: 14px; color: #383838; margin-bottom: 8px; }
+  .pillar-keywords { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pillar-tag { display: inline-block; font-size: 11px; background: rgba(255, 122, 3, 0.07); color: #ff7a03; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+  .platform-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 32px; }
+  .platform-table th, .platform-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eeeeee; vertical-align: top; }
+  .platform-table th { font-weight: 600; background: #fafafa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .week-section { margin-bottom: 40px; }
+  .week-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .week-badge { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #ff7a03; color: #ffffff; padding: 4px 12px; border-radius: 4px; }
+  .week-theme { font-size: 18px; font-weight: 600; }
+  .post-list { list-style: none; padding: 0; }
+  .post-item { padding: 14px 16px; border: 1px solid #eeeeee; border-radius: 6px; margin-bottom: 10px; background: #ffffff; }
+  .post-item:hover { border-color: #ff7a03; }
+  .post-type { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 3px; margin-right: 8px; }
+  .type-linkedin { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+  .type-twitter { background: rgba(30, 40, 60, 0.1); color: #0d0d0d; }
+  .type-instagram { background: rgba(236, 72, 153, 0.1); color: #db2777; }
+  .type-all { background: rgba(255, 122, 3, 0.07); color: #ff7a03; }
+  .post-title { font-size: 15px; font-weight: 600; color: #0d0d0d; margin-bottom: 4px; }
+  .post-description { font-size: 13px; color: #5f5f5f; }
+  .post-format { font-size: 12px; color: #808080; margin-top: 4px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .container { padding: 24px 16px; }
+    .pillar-grid { grid-template-columns: 1fr; }
+    .post-item { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">Back to Overview</a>
+  <h1>Social Content Strategy</h1>
+  <p class="subtitle">Content pillars, platform strategy, and a 4-week content calendar for driving quiz traffic and building brand authority.</p>
+
+  <!-- CONTENT PILLARS -->
+  <h2>Content Pillars</h2>
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <h4>Pillar 1: Optimization Education</h4>
+      <p>Teach actionable CRO concepts. Position Humblytics as the authority on website optimization for non-technical marketers.</p>
+      <div class="pillar-keywords">
+        <span class="pillar-tag">A/B testing tips</span>
+        <span class="pillar-tag">conversion optimization</span>
+        <span class="pillar-tag">heatmap insights</span>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <h4>Pillar 2: Tool Consolidation</h4>
+      <p>Highlight the cost and complexity of running multiple analytics tools. Show the "replace 3 tools" value proposition through comparisons and math.</p>
+      <div class="pillar-keywords">
+        <span class="pillar-tag">tool comparison</span>
+        <span class="pillar-tag">stack audit</span>
+        <span class="pillar-tag">cost savings</span>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <h4>Pillar 3: Privacy-First Analytics</h4>
+      <p>Educate on cookie consent impact, GDPR compliance, and why privacy-first doesn't mean feature-limited. Technical credibility for builders.</p>
+      <div class="pillar-keywords">
+        <span class="pillar-tag">cookieless tracking</span>
+        <span class="pillar-tag">GDPR compliance</span>
+        <span class="pillar-tag">data accuracy</span>
+      </div>
+    </div>
+    <div class="pillar-card">
+      <h4>Pillar 4: Customer Proof</h4>
+      <p>Share customer results, case studies, and testimonials. Use specific numbers. Build trust through third-party validation.</p>
+      <div class="pillar-keywords">
+        <span class="pillar-tag">case studies</span>
+        <span class="pillar-tag">testimonials</span>
+        <span class="pillar-tag">before/after</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- PLATFORM STRATEGY -->
+  <h2>Platform Strategy</h2>
+  <table class="platform-table">
+    <thead>
+      <tr><th>Platform</th><th>Frequency</th><th>Content Types</th><th>Best Times</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LinkedIn</strong></td>
+        <td>3-4x per week</td>
+        <td>Text posts with data, carousel breakdowns, case study threads, quiz promotion</td>
+        <td>Tue-Thu, 8-10am EST</td>
+        <td>Primary platform. B2B audience aligns perfectly. Marketing directors, agency owners, and growth teams are active here. Long-form text posts with specific numbers perform best.</td>
+      </tr>
+      <tr>
+        <td><strong>Twitter/X</strong></td>
+        <td>5-7x per week</td>
+        <td>Quick tips, hot takes on analytics, threads on optimization, quiz CTA tweets</td>
+        <td>Mon-Fri, 9am-12pm EST</td>
+        <td>High frequency, short format. Great for "did you know" stats (30% data loss from cookies), tool comparisons, and engagement questions. Use threads for deeper content.</td>
+      </tr>
+      <tr>
+        <td><strong>Instagram</strong></td>
+        <td>2-3x per week</td>
+        <td>Carousel education, Reels (quick tips), Stories (behind the scenes), quiz promotion</td>
+        <td>Mon/Wed/Fri, 11am-1pm EST</td>
+        <td>Visual format for education. Carousels explaining "5 metrics that matter" or "Before/After heatmap" perform well. Reels for 30-second tips. Stories for building personal brand (Max and Amir).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="section-divider">
+
+  <!-- 4-WEEK CALENDAR -->
+  <h2>4-Week Content Calendar</h2>
+
+  <!-- WEEK 1 -->
+  <div class="week-section">
+    <div class="week-header">
+      <span class="week-badge">Week 1</span>
+      <span class="week-theme">Theme: Analytics Blind Spots</span>
+    </div>
+    <p style="color:#5f5f5f;margin-bottom:12px;">Focus: Problem awareness. Introduce the concept of "blind spots" in website analytics. Drive quiz traffic.</p>
+    <ul class="post-list">
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">The most expensive gap in marketing isn't your ad budget. It's the gap between data and decisions.</div>
+        <div class="post-description">Long-form text post about the data-to-decision gap. Reference GA4's 400+ reports vs. ability to answer "what should I change?" End with quiz CTA.</div>
+        <div class="post-format">Format: Text post (800-1200 words) | Day: Tuesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">30-50% of your website visitors are invisible to Google Analytics.</div>
+        <div class="post-description">Single tweet with the cookie consent stat. Follow-up thread explaining why and how cookieless analytics solves it. Link to quiz in last tweet.</div>
+        <div class="post-format">Format: Tweet + 4-part thread | Day: Monday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-instagram">Instagram</span>
+        <div class="post-title">5 Website Metrics That Actually Predict Revenue</div>
+        <div class="post-description">Carousel (6 slides): Cover slide, scroll depth, CTA click rate, form completion rate, session duration by source, bounce rate vs. engagement rate. Final slide: "Find your score" quiz CTA.</div>
+        <div class="post-format">Format: Carousel (6 slides) | Day: Wednesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">Your analytics tool tells you what happened. But does it tell you what to change?</div>
+        <div class="post-description">Engagement question. Ask followers what their biggest analytics frustration is. Seed for quiz promotion in replies.</div>
+        <div class="post-format">Format: Question tweet | Day: Thursday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">We built a free quiz that scores your website optimization maturity in 90 seconds.</div>
+        <div class="post-description">Direct quiz promotion. Explain what the quiz measures, what you learn, and link to quiz. Include "2,000+ marketing teams" social proof.</div>
+        <div class="post-format">Format: Text post with quiz link | Day: Friday</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-section">
+    <div class="week-header">
+      <span class="week-badge">Week 2</span>
+      <span class="week-theme">Theme: A/B Testing Demystified</span>
+    </div>
+    <p style="color:#5f5f5f;margin-bottom:12px;">Focus: Education on A/B testing. Position visual A/B testing as accessible, not just for developers.</p>
+    <ul class="post-list">
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">Google Optimize shut down in 2023. Here's what replaced it.</div>
+        <div class="post-description">Post about the gap left by Google Optimize. Explain the current landscape. Position Humblytics as the accessible alternative. End with quiz CTA.</div>
+        <div class="post-format">Format: Text post | Day: Tuesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">5 A/B tests every website should run this week (no developer required)</div>
+        <div class="post-description">Thread: headline test, CTA button text, social proof placement, above-fold layout, form length. Each with setup instructions using visual editor.</div>
+        <div class="post-format">Format: 6-part thread | Day: Monday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-instagram">Instagram</span>
+        <div class="post-title">Before & After: One A/B Test, 28% More Conversions</div>
+        <div class="post-description">Carousel showing a hypothetical before/after website change. Side A: Original. Side B: Optimized version. Reveal slide: "28% more conversions." Reference Andrew's testimonial.</div>
+        <div class="post-format">Format: Carousel (5 slides) | Day: Wednesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">Average wait time for a simple headline A/B test when you need a developer: 3-6 weeks.</div>
+        <div class="post-description">Pain point tweet. Follow up with "or 60 seconds with a visual editor." Link to product page.</div>
+        <div class="post-format">Format: Tweet pair | Day: Wednesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">The teams that improve conversion rates fastest test the most. Here's the math.</div>
+        <div class="post-description">Post about testing velocity and its correlation with conversion improvement. Reference MatchDay Health (15 tests in 90 days, 6x MRR). Include quiz CTA.</div>
+        <div class="post-format">Format: Text post with data | Day: Thursday</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-section">
+    <div class="week-header">
+      <span class="week-badge">Week 3</span>
+      <span class="week-theme">Theme: Tool Consolidation</span>
+    </div>
+    <p style="color:#5f5f5f;margin-bottom:12px;">Focus: Cost and complexity of running multiple analytics tools. Show the consolidation value proposition.</p>
+    <ul class="post-list">
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">How much are you spending on analytics tools per month?</div>
+        <div class="post-description">Poll post. Options: Under $50, $50-150, $150-300, $300+. Follow up with breakdown showing Humblytics replaces the full stack for $79/mo.</div>
+        <div class="post-format">Format: Poll + follow-up post | Day: Tuesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">GA4 (free but confusing) + Hotjar ($39-65/mo) + Optimizely ($154-300/mo) = $200-400/mo</div>
+        <div class="post-description">Math tweet. Second tweet: "Or $79/mo for everything in one platform." Simple comparison. Link to pricing page.</div>
+        <div class="post-format">Format: Tweet pair | Day: Monday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-instagram">Instagram</span>
+        <div class="post-title">Your Analytics Stack: Audit Checklist</div>
+        <div class="post-description">Carousel: Are you paying for separate analytics? Separate heatmaps? Separate testing? Do your tools share data? Can you tie tests to revenue? Final slide: quiz CTA.</div>
+        <div class="post-format">Format: Carousel (7 slides) | Day: Wednesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">Unpopular opinion: You don't need Hotjar AND an analytics tool AND a testing tool.</div>
+        <div class="post-description">Hot take format. Explain why tool consolidation isn't just about cost, it's about connected data.</div>
+        <div class="post-format">Format: Tweet thread (3 parts) | Day: Thursday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">Diego runs Reflow, an agency managing multiple clients. He used to juggle separate tools for each.</div>
+        <div class="post-description">Customer story format. Diego's quote about speed, robustness, and UX. Position as agency case study. End with quiz link for agencies.</div>
+        <div class="post-format">Format: Story post | Day: Friday</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-section">
+    <div class="week-header">
+      <span class="week-badge">Week 4</span>
+      <span class="week-theme">Theme: Privacy + Results</span>
+    </div>
+    <p style="color:#5f5f5f;margin-bottom:12px;">Focus: Privacy-first analytics angle combined with customer success stories. Drive quiz conversions hard.</p>
+    <ul class="post-list">
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">Cookie consent banners are a tax on your data accuracy. Here's how much they cost you.</div>
+        <div class="post-description">Data-driven post about 30-50% opt-out rates. Explain the impact on analytics accuracy. Position cookieless tracking as the solution. Quiz CTA at end.</div>
+        <div class="post-format">Format: Text post with data | Day: Tuesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-twitter">Twitter/X</span>
+        <div class="post-title">If 30% of your visitors opt out of cookies, your conversion rate is wrong. Your bounce rate is wrong. Every decision is based on incomplete data.</div>
+        <div class="post-description">Thread about the hidden cost of cookie consent. Solution: cookieless analytics. Tag relevant privacy/compliance accounts for reach.</div>
+        <div class="post-format">Format: 5-part thread | Day: Monday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-instagram">Instagram</span>
+        <div class="post-title">ToForm: From 2% to 8% Conversion in 3 Months</div>
+        <div class="post-description">Reel or carousel telling Norbi's story. Before: 2% conversion, no testing. After: heatmaps + A/B tests + revenue tracking = 8% conversion. End with quiz CTA.</div>
+        <div class="post-format">Format: Reel (30-45 sec) or Carousel | Day: Wednesday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-all">All Platforms</span>
+        <div class="post-title">Over 2,000 marketing teams have taken the Website Optimization Score quiz. Here's what we learned.</div>
+        <div class="post-description">Aggregate insights post. Share quiz statistics (most common profiles, average scores, biggest blind spots). Builds social proof and drives new quiz takers.</div>
+        <div class="post-format">Format: Platform-adapted | Day: Thursday</div>
+      </li>
+      <li class="post-item">
+        <span class="post-type type-linkedin">LinkedIn</span>
+        <div class="post-title">MatchDay Health: 6x MRR in 90 days. 15 tests. Zero developer involvement.</div>
+        <div class="post-description">Full case study post. Problem, solution, results. Reference specific numbers. End with "What would 15 tests in 90 days do for your business?" Quiz CTA.</div>
+        <div class="post-format">Format: Story post | Day: Friday</div>
+      </li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

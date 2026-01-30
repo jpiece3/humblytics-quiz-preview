@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Strategy - Humblytics Quiz Funnel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: #ffffff; color: #0d0d0d; line-height: 1.6; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+  .back-link { display: inline-block; font-size: 14px; color: #ff7a03; text-decoration: none; margin-bottom: 24px; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 16px; color: #0d0d0d; }
+  h3 { font-size: 20px; font-weight: 600; margin: 24px 0 12px; color: #0d0d0d; }
+  h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #383838; }
+  .subtitle { font-size: 18px; color: #5f5f5f; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid #eeeeee; margin: 40px 0; }
+  .ad-card { background: #fafafa; border: 1px solid #eeeeee; border-radius: 8px; padding: 24px; margin-bottom: 16px; }
+  .ad-card h4 { color: #ff7a03; margin-bottom: 12px; }
+  .ad-field { margin-bottom: 10px; }
+  .ad-field-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #808080; margin-bottom: 2px; }
+  .ad-field-value { font-size: 15px; color: #383838; }
+  .ad-field-value strong { color: #0d0d0d; }
+  .keyword-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .keyword-tag { display: inline-block; font-size: 12px; background: rgba(255, 122, 3, 0.07); color: #ff7a03; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+  .negative-tag { background: rgba(239, 68, 68, 0.07); color: #ef4444; }
+  .angle-badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .badge-consolidation { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+  .badge-independence { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+  .badge-privacy { background: rgba(139, 92, 246, 0.1); color: #7c3aed; }
+  .badge-gap { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+  .badge-agency { background: rgba(236, 72, 153, 0.1); color: #db2777; }
+  .badge-revenue { background: rgba(20, 184, 166, 0.1); color: #0d9488; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .testing-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  .testing-table th, .testing-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eeeeee; }
+  .testing-table th { font-weight: 600; background: #fafafa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .temp-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .temp-hot { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+  .temp-warm { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+  .temp-cold { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .container { padding: 24px 16px; }
+    .ad-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">Back to Overview</a>
+  <h1>Ad Strategy</h1>
+  <p class="subtitle">Google Ads + Facebook/Instagram ad variations for the Humblytics quiz funnel. Each ad drives to the quiz landing page.</p>
+
+  <!-- GOOGLE ADS -->
+  <h2>Google Ads</h2>
+  <p style="color:#5f5f5f;margin-bottom:24px;">3 angles, 3 variations each. All drive to the quiz landing page URL.</p>
+
+  <h3>Angle 1: Tool Consolidation</h3>
+  <span class="angle-badge badge-consolidation">CONSOLIDATION</span>
+
+  <div class="ad-card">
+    <h4>Variation A</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Replace 3 Analytics Tools</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Save $1,500+/Year on Tools</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Analytics, heatmaps, and A/B testing in one platform. Take the free quiz to see your savings.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">hotjar alternative</span><span class="keyword-tag">analytics tool consolidation</span><span class="keyword-tag">all-in-one analytics</span><span class="keyword-tag">replace google analytics</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">free analytics</span><span class="keyword-tag negative-tag">google analytics tutorial</span><span class="keyword-tag negative-tag">analytics course</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation B</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Paying for 3 Analytics Tools?</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Get Everything for $79/mo</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Stop paying for GA4 + Hotjar + Optimizely separately. Take our free quiz to see your stack score.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">website optimization tool</span><span class="keyword-tag">conversion rate optimization tool</span><span class="keyword-tag">heatmap tool</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">free heatmap</span><span class="keyword-tag negative-tag">heatmap definition</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation C</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>One Tool. Full CRO Stack.</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Analytics + Testing + Heatmaps</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">See how your analytics stack scores. Free 2-minute assessment reveals optimization blind spots.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">split testing software</span><span class="keyword-tag">A/B testing tool</span><span class="keyword-tag">website split testing</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">A/B testing tutorial</span><span class="keyword-tag negative-tag">what is split testing</span></div></div>
+  </div>
+
+  <h3>Angle 2: Developer Independence</h3>
+  <span class="angle-badge badge-independence">NO-CODE</span>
+
+  <div class="ad-card">
+    <h4>Variation A</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>A/B Test Without Developers</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Deploy Tests in 60 Seconds</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Visual editor for A/B tests. No code, no dev tickets. Take the free quiz to see your score.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">no-code A/B testing</span><span class="keyword-tag">visual A/B testing</span><span class="keyword-tag">easy split testing</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">A/B testing code</span><span class="keyword-tag negative-tag">developer A/B testing</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation B</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Stop Waiting on Dev Tickets</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Run Tests Today, See Results</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Marketing teams run A/B tests independently. Free quiz reveals your website optimization score.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">marketing A/B testing</span><span class="keyword-tag">website optimization</span><span class="keyword-tag">conversion optimization platform</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">optimization definition</span><span class="keyword-tag negative-tag">SEO optimization</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation C</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Test Headlines Without Code</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Visual Editor. 60-Second Deploy</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Swap headlines, CTAs, and images with a click. Get your optimization score in our free quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">google optimize alternative</span><span class="keyword-tag">google optimize replacement</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">google optimize tutorial</span></div></div>
+  </div>
+
+  <h3>Angle 3: Privacy Without Sacrifice</h3>
+  <span class="angle-badge badge-privacy">PRIVACY</span>
+
+  <div class="ad-card">
+    <h4>Variation A</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Analytics Without Cookies</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>No Consent Banners Needed</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">GDPR compliant. Full analytics + A/B testing. See 100% of your visitors. Take the free quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">cookieless analytics</span><span class="keyword-tag">cookie-free analytics</span><span class="keyword-tag">privacy-first analytics</span><span class="keyword-tag">gdpr compliant analytics</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">GDPR compliance guide</span><span class="keyword-tag negative-tag">cookie law</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation B</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>30% of Your Data Is Missing</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Cookie Banners Are the Problem</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Cookie consent hides 30-50% of visitors. See your full data with cookieless analytics. Free quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">analytics without cookies</span><span class="keyword-tag">website analytics without cookies</span><span class="keyword-tag">plausible alternative</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">delete cookies</span><span class="keyword-tag negative-tag">cookie settings</span></div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Variation C</h4>
+    <div class="ad-field"><div class="ad-field-label">Headline 1 (30 chars)</div><div class="ad-field-value"><strong>Framer & Webflow Analytics</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline 2 (30 chars)</div><div class="ad-field-value"><strong>Privacy-First. Full Features.</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Description (90 chars)</div><div class="ad-field-value">Native integration for Framer and Webflow. Heatmaps + A/B testing. No cookies. Take the quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Keywords</div><div class="keyword-list"><span class="keyword-tag">framer analytics</span><span class="keyword-tag">webflow analytics</span><span class="keyword-tag">webflow heatmap</span></div></div>
+    <div class="ad-field"><div class="ad-field-label">Negative Keywords</div><div class="keyword-list"><span class="keyword-tag negative-tag">framer tutorial</span><span class="keyword-tag negative-tag">webflow tutorial</span></div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- FACEBOOK / INSTAGRAM ADS -->
+  <h2>Facebook / Instagram Ads</h2>
+  <p style="color:#5f5f5f;margin-bottom:24px;">3 hooks per temperature segment. All drive to quiz landing page.</p>
+
+  <h3>Hot Audience Hooks</h3>
+  <span class="temp-badge temp-hot">HOT</span>
+  <p style="color:#5f5f5f;margin-bottom:16px;">Target: People who visited analytics/testing tool websites, follow SaaS/marketing pages</p>
+
+  <div class="ad-card">
+    <h4>Hook 1: Cost Comparison</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">You're paying $200-400/month for GA4 + Hotjar + Optimizely. What if one tool did all three for $79/month?<br><br>Take the free Website Optimization Score quiz and see how your analytics stack compares. 2 minutes. Personalized recommendation.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>Replace 3 Analytics Tools for $79/mo</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Side-by-side comparison graphic: 3 tool logos stacked vs. Humblytics logo. Dollar amounts shown. Clean, dark background with orange accents.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: Hotjar, Optimizely, VWO, Google Analytics, CRO, conversion optimization. Job titles: Marketing Manager, Growth Lead, Performance Marketer.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 2: Results Proof</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">ToForm went from 2% to 8% booking conversion in 3 months. MatchDay Health saw 6x MRR in 90 days.<br><br>Both started by understanding their website optimization score. What's yours? Free 2-minute quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>What's Your Website Optimization Score?</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Score gauge graphic showing a needle moving from low to high. "2% to 8%" stat prominently displayed. Orange accent on white.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: A/B testing, conversion rate optimization, marketing analytics. Lookalike: existing Humblytics users.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 3: Speed to Value</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">Your next A/B test could be live in 60 seconds. No developer. No tag manager. No waiting 2 weeks for a sprint cycle.<br><br>Find out if your analytics setup is holding you back. Free quiz, 2 minutes.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>Deploy A/B Tests in 60 Seconds</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Screen recording or mockup of visual editor making a headline change. Timer showing "0:60" countdown. Clean UI aesthetic.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: No-code tools, Webflow, Framer, marketing automation. Job titles: Marketing Director, Head of Growth.</div></div>
+  </div>
+
+  <h3>Warm Audience Hooks</h3>
+  <span class="temp-badge temp-warm">WARM</span>
+  <p style="color:#5f5f5f;margin-bottom:16px;">Target: People interested in marketing analytics, website improvement, business growth</p>
+
+  <div class="ad-card">
+    <h4>Hook 1: Data-to-Decision Gap</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">You check your analytics. You see the traffic numbers. But do you actually know what to change on your website?<br><br>Most marketing teams have data. Few have decisions. Take the free Website Optimization Score quiz to find out where you stand.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>You Have Data. Do You Have Decisions?</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Split image: left side shows confusing GA4 dashboard (blurred/generic), right side shows clear Humblytics heatmap with obvious insights. Orange divider line.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: Google Analytics, marketing strategy, digital marketing. Broader targeting for awareness.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 2: Blind Spots</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">Which analytics blind spots are costing you conversions?<br><br>7 questions. 90 seconds. A personalized score that shows exactly where your website optimization has gaps. Free quiz, no sign-up required to start.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>Find Your Analytics Blind Spots</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Score gauge showing "Your Score: ??/100" with question marks. Curiosity-driven design. Orange gauge, white background.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: Website optimization, SEO, digital marketing, small business marketing.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 3: Social Proof</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">2,000+ marketing teams trust Humblytics. Andrew's team saw a 28% conversion increase. Diego's agency manages all clients from one dashboard.<br><br>What would better analytics do for your business? Take the free quiz to find out.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>Trusted by 2,000+ Marketing Teams</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Testimonial carousel format. Headshots (or initials) with quotes and metrics. Clean card design with orange accent.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: SaaS tools, marketing technology, growth hacking. Retargeting: website visitors who didn't convert.</div></div>
+  </div>
+
+  <h3>Cold Audience Hooks</h3>
+  <span class="temp-badge temp-cold">COLD</span>
+  <p style="color:#5f5f5f;margin-bottom:16px;">Target: Broad interest in business growth, website improvement, entrepreneurship</p>
+
+  <div class="ad-card">
+    <h4>Hook 1: Problem Awareness</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">You have a website. You're spending on ads. But do you actually know what happens after someone clicks?<br><br>Most businesses don't. Take the free Website Optimization Score quiz and find out what you're missing. 2 minutes.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>What Happens After They Click?</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Illustration of a mouse cursor clicking an ad, then a question mark. Simple, clean, thought-provoking. Orange and dark tones.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: Small business, entrepreneurship, online marketing, Facebook Ads Manager. Broad targeting.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 2: Cookie Consent Education</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">Cookie consent banners hide 30-50% of your website visitors from analytics. That means half your data is missing.<br><br>Find out how much data you're losing. Free 2-minute quiz.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>30% of Your Visitors Are Invisible</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Cookie consent banner mockup with "30% opted out" overlay. Data visualization showing gap in visitor tracking. Alarming but clean.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: GDPR, data privacy, website compliance, European business owners.</div></div>
+  </div>
+
+  <div class="ad-card">
+    <h4>Hook 3: Revenue Leak</h4>
+    <div class="ad-field"><div class="ad-field-label">Primary Text</div><div class="ad-field-value">Your website has traffic. But is it converting? And if not, do you know why?<br><br>Most businesses can't answer that question. The Website Optimization Score quiz shows you where conversions are leaking. Free. 2 minutes.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Headline</div><div class="ad-field-value"><strong>Where Are Your Conversions Leaking?</strong></div></div>
+    <div class="ad-field"><div class="ad-field-label">Visual Direction</div><div class="ad-field-value">Funnel graphic with visible "leak" points highlighted in orange. Simple infographic style. White background.</div></div>
+    <div class="ad-field"><div class="ad-field-label">Target Audience</div><div class="ad-field-value">Interests: Lead generation, website design, digital advertising, business growth.</div></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- A/B TESTING RECOMMENDATIONS -->
+  <h2>A/B Testing Recommendations</h2>
+
+  <table class="testing-table">
+    <thead>
+      <tr><th>Priority</th><th>Test</th><th>Hypothesis</th><th>Budget Split</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 (First)</strong></td>
+        <td>Consolidation vs. No-Code angle</td>
+        <td>The cost-savings message will outperform the developer independence message because it provides a concrete, quantifiable benefit ($200-400/mo vs. $79/mo).</td>
+        <td>40% of initial budget</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Results proof vs. Blind spots curiosity</td>
+        <td>Specific case study numbers (2% to 8%) will drive higher CTR than curiosity-based messaging for warm audiences.</td>
+        <td>30% of initial budget</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Privacy angle (Google Ads only)</td>
+        <td>"Cookieless analytics" and "framer analytics" keywords have extremely low KD (11 and 10 respectively). Low CPC, high intent.</td>
+        <td>15% of initial budget</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Cold audience problem awareness</td>
+        <td>"What happens after they click?" will generate highest reach at lowest CPM, feeding the top of funnel for retargeting.</td>
+        <td>15% of initial budget</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:24px;padding:16px 20px;background:rgba(255,122,3,0.05);border-left:3px solid #ff7a03;border-radius:0 6px 6px 0;">
+    <strong>Recommended starting budget:</strong> $1,000-2,000/month across Google and Meta. Google handles high-intent search terms. Meta handles awareness and retargeting. Allocate 60% to Google (higher intent), 40% to Meta (broader reach).
+  </div>
+</div>
+</body>
+</html>

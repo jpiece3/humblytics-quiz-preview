@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ways to Grow - Humblytics</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: #ffffff; color: #0d0d0d; line-height: 1.6; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+  .back-link { display: inline-block; font-size: 14px; color: #ff7a03; text-decoration: none; margin-bottom: 24px; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 16px; }
+  .subtitle { font-size: 18px; color: #5f5f5f; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid #eeeeee; margin: 40px 0; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .feature-card { background: #fafafa; border: 1px solid #eeeeee; border-radius: 8px; padding: 24px; }
+  .feature-card.included { border-left: 4px solid #22c55e; }
+  .feature-card.addon { border-left: 4px solid #ff7a03; }
+  .feature-badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 4px; margin-bottom: 12px; }
+  .badge-included { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+  .badge-addon { background: rgba(255, 122, 3, 0.07); color: #ff7a03; }
+  .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #0d0d0d; }
+  .feature-card p { font-size: 14px; color: #383838; margin-bottom: 12px; }
+  .feature-price { font-size: 20px; font-weight: 600; color: #ff7a03; margin-bottom: 8px; }
+  .feature-details { list-style: none; padding: 0; }
+  .feature-details li { font-size: 13px; color: #5f5f5f; padding: 4px 0; padding-left: 20px; position: relative; }
+  .feature-details li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; background: #ff7a03; border-radius: 2px; }
+  .cta-section { background: #0d0d0d; color: #ffffff; border-radius: 12px; padding: 48px 40px; text-align: center; margin-top: 48px; }
+  .cta-section h2 { color: #ffffff; margin: 0 0 12px; font-size: 32px; }
+  .cta-section p { color: rgba(255, 255, 255, 0.7); font-size: 16px; margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .cta-btn { display: inline-block; background: #ff7a03; color: #ffffff; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; transition: background 0.15s; }
+  .cta-btn:hover { background: #e86e00; }
+  .cta-secondary { display: block; margin-top: 12px; color: rgba(255, 255, 255, 0.5); font-size: 14px; text-decoration: none; }
+  .cta-secondary:hover { color: rgba(255, 255, 255, 0.8); }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .container { padding: 24px 16px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 32px 20px; }
+    .cta-section h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">Back to Overview</a>
+  <h1>Ways to Grow</h1>
+  <p class="subtitle">Everything included in your quiz funnel build, plus growth add-ons to amplify your lead generation and conversion.</p>
+
+  <!-- INCLUDED FEATURES -->
+  <h2>Included with Your Quiz Funnel</h2>
+  <p style="color:#5f5f5f;margin-bottom:20px;">These features are built into every quiz funnel we deliver. No additional cost.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card included">
+      <span class="feature-badge badge-included">INCLUDED</span>
+      <h3>Lead Form Integration</h3>
+      <p>Email capture gate between quiz completion and results. Collects first name and email address. Integrates with your email platform (Resend, Mailchimp, ConvertKit, or custom). All leads are stored in your Supabase database with quiz profile, score, and temperature data.</p>
+      <ul class="feature-details">
+        <li>First name + email capture</li>
+        <li>Supabase database storage</li>
+        <li>Profile and score data attached to each lead</li>
+        <li>Temperature-based segmentation</li>
+        <li>14-email automated sequence</li>
+      </ul>
+    </div>
+
+    <div class="feature-card included">
+      <span class="feature-badge badge-included">INCLUDED</span>
+      <h3>Custom Domain Hosting</h3>
+      <p>Your quiz funnel is deployed to Vercel with a custom domain or subdomain of your choice. SSL included. Global CDN for fast load times. Analytics dashboard at /admin with password protection.</p>
+      <ul class="feature-details">
+        <li>Vercel deployment (static + edge functions)</li>
+        <li>Custom domain or subdomain</li>
+        <li>SSL certificate included</li>
+        <li>Global CDN distribution</li>
+        <li>Analytics dashboard at /admin</li>
+      </ul>
+    </div>
+
+    <div class="feature-card included">
+      <span class="feature-badge badge-included">INCLUDED</span>
+      <h3>Lead Intelligence Agent</h3>
+      <p>Every quiz submission is enriched with profile data, temperature scoring, and behavioral signals. The analytics dashboard shows funnel metrics, completion rates, temperature distribution, answer analysis, and UTM source tracking. Know exactly who your leads are and how ready they are to buy.</p>
+      <ul class="feature-details">
+        <li>Real-time funnel analytics</li>
+        <li>Temperature distribution tracking</li>
+        <li>Answer-level analysis</li>
+        <li>UTM source attribution</li>
+        <li>Completion rate monitoring</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- GROWTH ADD-ONS -->
+  <h2>Growth Add-Ons</h2>
+  <p style="color:#5f5f5f;margin-bottom:20px;">Optional services to amplify your quiz funnel's reach and conversion rate.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card addon">
+      <span class="feature-badge badge-addon">ADD-ON</span>
+      <h3>Instagram DM Automation</h3>
+      <div class="feature-price">$250/month</div>
+      <p>Automatically send quiz links to new Instagram followers, story repliers, and comment engagers. When someone interacts with your Instagram content about website optimization, the DM bot sends them a personalized quiz invitation. Drives organic social traffic directly into your funnel.</p>
+      <ul class="feature-details">
+        <li>Auto-DM on follow, story reply, comment</li>
+        <li>Personalized quiz link with UTM tracking</li>
+        <li>Conversation flows for warm engagement</li>
+        <li>Integrates with existing Instagram strategy</li>
+        <li>Monthly reporting on DM-to-quiz conversion</li>
+      </ul>
+    </div>
+
+    <div class="feature-card addon">
+      <span class="feature-badge badge-addon">ADD-ON</span>
+      <h3>Voice Follow-Up Agent</h3>
+      <div class="feature-price">$1,000/month</div>
+      <p>AI voice agent calls high-score quiz leads within 5 minutes of completion. Introduces itself as calling from Humblytics, references their quiz score and profile, and offers to schedule a product demo or answer questions. Hot leads who receive a voice follow-up within 5 minutes convert at 3-5x the rate of email-only follow-up.</p>
+      <ul class="feature-details">
+        <li>AI voice calls within 5 minutes of quiz completion</li>
+        <li>References quiz score and profile in conversation</li>
+        <li>Offers demo booking or trial assistance</li>
+        <li>Call recordings and transcripts</li>
+        <li>Configurable for hot leads only or all leads</li>
+      </ul>
+    </div>
+
+    <div class="feature-card addon">
+      <span class="feature-badge badge-addon">ADD-ON</span>
+      <h3>Text Message Follow-Up</h3>
+      <div class="feature-price">$150/month</div>
+      <p>SMS follow-up sequence for quiz leads who provide a phone number. 3-message sequence: result delivery, educational tip, and trial offer. Text messages have 98% open rates vs. 20% for email. Ideal for high-intent leads who need a faster touchpoint than email.</p>
+      <ul class="feature-details">
+        <li>3-message SMS sequence</li>
+        <li>Result delivery + educational content + CTA</li>
+        <li>98% open rate (vs. 20% email)</li>
+        <li>Phone number capture on email gate</li>
+        <li>Compliance-first (opt-in, easy opt-out)</li>
+      </ul>
+    </div>
+
+    <div class="feature-card addon">
+      <span class="feature-badge badge-addon">ADD-ON</span>
+      <h3>Additional Quiz Funnels</h3>
+      <div class="feature-price">$2,000 each</div>
+      <p>Build additional quiz funnels targeting different segments, products, or use cases. Each funnel includes the full build: research, architecture, design, copy, email sequences, and deployment. Discounted from the standard $2,497 price for existing clients.</p>
+      <ul class="feature-details">
+        <li>Full research and architecture</li>
+        <li>Custom questions and scoring</li>
+        <li>Complete email sequence (14 emails)</li>
+        <li>Analytics dashboard</li>
+        <li>Separate deployment with custom domain</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section">
+    <h2>Ready to Amplify Your Funnel?</h2>
+    <p>Your quiz funnel is designed to convert. These add-ons make it convert faster and reach more people. Let's talk about what makes sense for your growth goals.</p>
+    <a href="mailto:hello@humblytics.com?subject=Quiz%20Funnel%20Growth%20Add-Ons" class="cta-btn">Discuss Growth Options</a>
+    <a href="index.html" class="cta-secondary">Back to Overview</a>
+  </div>
+</div>
+</body>
+</html>

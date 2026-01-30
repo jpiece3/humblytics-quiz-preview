@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Sequences - Humblytics Quiz Funnel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #0d0d0d;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: #5f5f5f;
+    margin-bottom: 32px;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 16px;
+  }
+  .nav-btn {
+    padding: 8px 16px;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #383838;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .nav-btn:hover { border-color: #ff7a03; color: #ff7a03; }
+  .nav-btn.active {
+    background: #ff7a03;
+    color: #ffffff;
+    border-color: #ff7a03;
+  }
+  .sequence-section {
+    margin-bottom: 48px;
+    display: none;
+  }
+  .sequence-section.active { display: block; }
+  .sequence-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .sequence-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    color: #ffffff;
+  }
+  .badge-welcome { background: #ff7a03; }
+  .badge-cold { background: #3b82f6; }
+  .badge-warm { background: #f59e0b; }
+  .badge-hot { background: #22c55e; }
+  .badge-winback { background: #808080; }
+  .sequence-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .sequence-meta {
+    font-size: 14px;
+    color: #5f5f5f;
+    margin-bottom: 24px;
+  }
+  .email-card {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .email-card:hover {
+    box-shadow: 0 4px 12px rgba(30, 40, 60, 0.08);
+  }
+  .email-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: #fafafa;
+    border-bottom: 1px solid #eeeeee;
+    cursor: pointer;
+  }
+  .email-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .email-id {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff7a03;
+    background: rgba(255, 122, 3, 0.07);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .email-subject {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0d0d0d;
+  }
+  .email-timing {
+    font-size: 13px;
+    color: #5f5f5f;
+    white-space: nowrap;
+  }
+  .email-body {
+    padding: 24px;
+    display: none;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #383838;
+  }
+  .email-body.open { display: block; }
+  .email-body p { margin-bottom: 16px; }
+  .email-body strong { color: #0d0d0d; }
+  .email-sender {
+    font-size: 13px;
+    color: #808080;
+    padding: 12px 24px;
+    border-top: 1px solid #eeeeee;
+    background: #fafafa;
+  }
+  .email-cta-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5f5f5f;
+    background: #f6f6f6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 12px;
+  }
+  .expand-icon {
+    font-size: 20px;
+    color: #808080;
+    transition: transform 0.2s;
+  }
+  .overview-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+  }
+  .overview-table th,
+  .overview-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+  }
+  .overview-table th {
+    font-weight: 600;
+    color: #0d0d0d;
+    background: #fafafa;
+  }
+  .overview-table td { color: #383838; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .email-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .nav-bar { gap: 4px; }
+    .nav-btn { font-size: 12px; padding: 6px 10px; }
+    .email-body { padding: 16px; }
+    .container { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Email Sequences</h1>
+  <p class="subtitle">14 emails across 5 sequences. Sender: Max from Humblytics.</p>
+
+  <table class="overview-table">
+    <thead>
+      <tr>
+        <th>Sequence</th>
+        <th>Emails</th>
+        <th>Days</th>
+        <th>Segment</th>
+        <th>Score Band</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Welcome</td><td>3</td><td>0, 2, 5</td><td>All</td><td>All</td></tr>
+      <tr><td>Cold Nurture</td><td>4</td><td>1, 3, 7, 10</td><td>Cold</td><td>0-49</td></tr>
+      <tr><td>Warm Activation</td><td>3</td><td>1, 3, 6</td><td>Warm</td><td>50-79</td></tr>
+      <tr><td>Hot Path</td><td>2</td><td>1, 4</td><td>Hot</td><td>80-100</td></tr>
+      <tr><td>Win-Back</td><td>2</td><td>1, 5</td><td>Inactive</td><td>All</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="showSequence('all')">All (14)</button>
+    <button class="nav-btn" onclick="showSequence('welcome')">Welcome (3)</button>
+    <button class="nav-btn" onclick="showSequence('cold')">Cold Nurture (4)</button>
+    <button class="nav-btn" onclick="showSequence('warm')">Warm Activation (3)</button>
+    <button class="nav-btn" onclick="showSequence('hot')">Hot Path (2)</button>
+    <button class="nav-btn" onclick="showSequence('winback')">Win-Back (2)</button>
+  </div>
+
+  <!-- WELCOME SEQUENCE -->
+  <div class="sequence-section active" data-sequence="welcome">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-welcome">WELCOME</span>
+      <span class="sequence-title">Welcome Sequence</span>
+    </div>
+    <p class="sequence-meta">3 emails | Days 0, 2, 5 | All segments</p>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WELCOME-01</span>
+          <span class="email-subject">Your score: {{quiz_score}}/100</span>
+        </div>
+        <span class="email-timing">Day 0 (Immediate)</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>I'm Max, co-founder of Humblytics. Thanks for taking the Website Optimization Score assessment.</p>
+        <p><strong>Your result: {{profile_name}}</strong><br><strong>Your score: {{quiz_score}} out of 100</strong></p>
+        <p>Here's what that means: {{blindspot_revealed}}</p>
+        <p>The biggest thing I want you to take away from this? Your score is a starting point, not a ceiling. Every team that uses Humblytics started somewhere on this spectrum. The ones who improve fastest are the ones who start measuring what matters.</p>
+        <p>{{profile_specific_tip}}</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>If you have questions about your score or what to do next, just reply to this email. I read every one.</p>
+        <p>Max<br>Co-founder, Humblytics</p>
+        <span class="email-cta-tag">CTA: Temperature-based</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WELCOME-02</span>
+          <span class="email-subject">The #1 analytics mistake</span>
+        </div>
+        <span class="email-timing">Day 2</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>As a {{profile_name}}, there's one analytics mistake I see teams like yours make more than any other:</p>
+        <p><strong>They collect data they never act on.</strong></p>
+        <p>GA4 gives you 400+ reports. But when was the last time a report told you exactly what to change on your website? That's the gap. It's not a data problem. It's a data-to-decision problem.</p>
+        <p>Here's what I'd recommend based on your quiz results:</p>
+        <p>{{profile_specific_tip}}</p>
+        <p>The simplest version of this: pick one page on your site. Look at where visitors click and where they scroll. Find the spot where attention drops off. That's where your next improvement lives.</p>
+        <p>Humblytics shows you all of this in one dashboard. Clicks. Scroll depth. Drop-off points. And then you can test a fix in 60 seconds without touching code.</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>Talk soon,<br>Max</p>
+        <span class="email-cta-tag">CTA: Temperature-based</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WELCOME-03</span>
+          <span class="email-subject">2% to 8% in three months</span>
+        </div>
+        <span class="email-timing">Day 5</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Quick story that might resonate with your situation as a {{profile_name}}.</p>
+        <p>Norbi, founder of ToForm, was struggling with the same conversion challenges most teams face. His landing page booking rate was stuck at 2%. He had analytics installed but no clear path from data to action.</p>
+        <p>After switching to Humblytics, three things happened:</p>
+        <p>1. <strong>Heatmaps revealed</strong> where visitors were actually looking (and where they weren't)<br>
+        2. <strong>A/B tests</strong> let him try new headlines and CTA placements without a developer<br>
+        3. <strong>Revenue tracking</strong> showed him which changes actually drove bookings</p>
+        <p>The result: <strong>2% to 8% booking conversion rate in three months.</strong> A 4x improvement.</p>
+        <p>What made the difference wasn't more data. It was actionable data.</p>
+        <p>Your quiz results showed that {{blindspot_revealed}}. That's a fixable gap.</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Temperature-based</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+  </div>
+
+  <!-- COLD NURTURE -->
+  <div class="sequence-section active" data-sequence="cold">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-cold">COLD</span>
+      <span class="sequence-title">Cold Nurture Sequence</span>
+    </div>
+    <p class="sequence-meta">4 emails | Days 1, 3, 7, 10 | Score 0-49</p>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">COLD-01</span>
+          <span class="email-subject">3 metrics that matter</span>
+        </div>
+        <span class="email-timing">Day 1</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Most analytics tools show you dozens of numbers. Pageviews. Sessions. Bounce rate. Time on site.</p>
+        <p>But here's the truth: only 3 website metrics actually predict whether your revenue is going up or down.</p>
+        <p><strong>1. Scroll depth on key pages</strong><br>If visitors aren't scrolling past 50% of your pricing or product page, they're not seeing your offer.</p>
+        <p><strong>2. Click-through rate on your primary CTA</strong><br>If it's under 3%, the CTA is either hidden, unclear, or unconvincing. This is the single fastest metric to improve.</p>
+        <p><strong>3. Form completion rate</strong><br>If people start your form but don't finish, your form is too long, too confusing, or asking for something too early.</p>
+        <p>These three numbers tell you more about your website's health than any traffic report.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Learn more about Humblytics</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">COLD-02</span>
+          <span class="email-subject">30% of your data is hiding</span>
+        </div>
+        <span class="email-timing">Day 3</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Here's a stat that surprised me when we first discovered it:</p>
+        <p><strong>Cookie consent banners cause 30-50% of visitors to opt out of tracking.</strong></p>
+        <p>That means if you're using any analytics tool that requires cookies (Google Analytics, Hotjar, Mixpanel), you're making decisions based on half your data. Half.</p>
+        <p>If 30% of your visitors are invisible, your conversion rate is wrong. Your bounce rate is wrong. Your attribution data is wrong.</p>
+        <p>This is why we built Humblytics to be completely cookieless. No consent banners needed. GDPR and CCPA compliant by default. You see 100% of your visitors.</p>
+        <p>No rush on anything here. Just wanted you to know this is a real problem most teams don't think about.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Privacy education</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">COLD-03</span>
+          <span class="email-subject">What $19/mo of analytics gets you</span>
+        </div>
+        <span class="email-timing">Day 7</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>I wanted to give you a clear picture of what it actually looks like to set up proper website analytics.</p>
+        <p><strong>Here's what $19/month gets you with Humblytics (Plus plan):</strong></p>
+        <p>- Analytics across 5 websites<br>
+        - 1 heatmap showing exactly where visitors click and scroll<br>
+        - 1 A/B split test you can set up without a developer<br>
+        - Revenue tracking tied to your Stripe account<br>
+        - Cookie-free tracking (no consent banners)<br>
+        - GDPR compliance built in</p>
+        <p><strong>Setup time:</strong> About 5 minutes. Copy one script tag into your website.</p>
+        <p>I'm not trying to sell you here. I just want you to know that proper analytics isn't a $500/month enterprise commitment anymore.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: See pricing / Free trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">COLD-04</span>
+          <span class="email-subject">Quick question</span>
+        </div>
+        <span class="email-timing">Day 10</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>I'm curious: after taking the optimization score quiz, did anything surprise you about your result as a {{profile_name}}?</p>
+        <p>I ask because a lot of people tell me the quiz revealed a blind spot they hadn't considered before. For some it's the privacy/data accuracy gap. For others it's realizing they've been paying for tools that don't work together.</p>
+        <p>If there's one thing holding you back from improving your website analytics, I'd genuinely like to know what it is. Just hit reply.</p>
+        <p>I read every response and it helps us make Humblytics better for people in your exact situation.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Engagement prompt (reply)</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+  </div>
+
+  <!-- WARM ACTIVATION -->
+  <div class="sequence-section active" data-sequence="warm">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-warm">WARM</span>
+      <span class="sequence-title">Warm Activation Sequence</span>
+    </div>
+    <p class="sequence-meta">3 emails | Days 1, 3, 6 | Score 50-79</p>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WARM-01</span>
+          <span class="email-subject">You're ahead of most teams</span>
+        </div>
+        <span class="email-timing">Day 1</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Your quiz results showed something I see in a lot of marketing teams: <strong>you're already doing the hard part.</strong></p>
+        <p>You're tracking data. You're paying attention to what's happening on your website. You care about conversions. That puts you ahead of most businesses.</p>
+        <p>The gap isn't effort. It's tools.</p>
+        <p>As a {{profile_name}}, the biggest unlock for you right now is closing the gap between "data I can see" and "changes I can test."</p>
+        <p>{{profile_specific_tip}}</p>
+        <p>That's the exact problem Humblytics solves. Analytics, heatmaps, A/B testing, and funnels in one platform. See the problem, test the fix, measure the result. All without code.</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Product tour / Trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WARM-02</span>
+          <span class="email-subject">From 2% to 8% conversion</span>
+        </div>
+        <span class="email-timing">Day 3</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Norbi runs ToForm, a software company that helps businesses build booking forms. Smart product, real traffic, solid team.</p>
+        <p>But his landing page was converting at 2%.</p>
+        <p>He knew something was wrong. His analytics showed plenty of visitors. But he couldn't pinpoint where they were dropping off.</p>
+        <p><strong>Three things changed when he started using Humblytics:</strong></p>
+        <p>1. Heatmaps showed visitors weren't scrolling to the CTA<br>
+        2. He used the visual A/B editor to test changes in 60 seconds<br>
+        3. Revenue tracking confirmed the winner drove more bookings</p>
+        <p><strong>Result: 2% to 8% booking conversion rate. In three months.</strong></p>
+        <p>Your quiz results suggest you're in a similar position: you have the data, you have the traffic, but there's a gap between observation and action.</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Product tour / Trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WARM-03</span>
+          <span class="email-subject">Your analytics stack math</span>
+        </div>
+        <span class="email-timing">Day 6</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Let me run some quick math on what website analytics tools typically cost:</p>
+        <p><strong>Scenario A: The patchwork stack</strong><br>
+        - Google Analytics: Free (confusing, cookies, no A/B testing)<br>
+        - Hotjar: $39-65/mo<br>
+        - VWO or Optimizely: $154-300+/mo<br>
+        - Total: $200-400+/month, 3 logins</p>
+        <p><strong>Scenario B: Humblytics</strong><br>
+        - Everything in one: $79/month (Business plan)<br>
+        - Total: $79/month, 1 login</p>
+        <p><strong>Annual savings: $1,500-4,000+</strong></p>
+        <p>The biggest win is that your heatmap data is connected to your A/B test results, which are connected to your revenue data. One platform means one source of truth.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Start free trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+  </div>
+
+  <!-- HOT PATH -->
+  <div class="sequence-section active" data-sequence="hot">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-hot">HOT</span>
+      <span class="sequence-title">Hot Path Sequence</span>
+    </div>
+    <p class="sequence-meta">2 emails | Days 1, 4 | Score 80-100</p>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">HOT-01</span>
+          <span class="email-subject">Your trial is ready</span>
+        </div>
+        <span class="email-timing">Day 1</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>You scored {{quiz_score}}/100 on the Website Optimization Score. That puts you in the top tier of respondents.</p>
+        <p><strong>Here's how to get started in the next 10 minutes:</strong></p>
+        <p>1. Start your free trial at humblytics.com/pricing<br>
+        2. Add the tracking script (one line, works with everything)<br>
+        3. Set up your first heatmap on your highest-traffic page<br>
+        4. Connect Stripe for revenue tracking<br>
+        5. Launch your first A/B test using the visual editor</p>
+        <p>Most teams are seeing their first data within 5 minutes. Your first A/B test can be live by end of day.</p>
+        <p>No credit card. No sales call. Just start tracking and testing.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Start free trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">HOT-02</span>
+          <span class="email-subject">5 tests for your first week</span>
+        </div>
+        <span class="email-timing">Day 4</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>Here are the 5 highest-impact A/B tests to run in your first week:</p>
+        <p><strong>Test 1: Headline on your landing page</strong><br>Swap your current headline. Visual editor, 60 seconds.</p>
+        <p><strong>Test 2: CTA button text</strong><br>Replace generic text with something specific.</p>
+        <p><strong>Test 3: Above-the-fold layout</strong><br>Use heatmap data to check if visitors see your CTA.</p>
+        <p><strong>Test 4: Social proof placement</strong><br>Move your best testimonial next to your CTA.</p>
+        <p><strong>Test 5: Form length</strong><br>Cut 2-3 fields. Track completion rate.</p>
+        <p>Each takes under 5 minutes in Humblytics. No code. No developer tickets.</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Start free trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+  </div>
+
+  <!-- WIN-BACK -->
+  <div class="sequence-section active" data-sequence="winback">
+    <div class="sequence-header">
+      <span class="sequence-badge badge-winback">WIN-BACK</span>
+      <span class="sequence-title">Win-Back Sequence</span>
+    </div>
+    <p class="sequence-meta">2 emails | Days 1, 5 | Inactive subscribers</p>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WINBACK-01</span>
+          <span class="email-subject">Still thinking about it?</span>
+        </div>
+        <span class="email-timing">Day 1</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>A while back you took our Website Optimization Score assessment and were identified as a {{profile_name}} with a score of {{quiz_score}}/100.</p>
+        <p>I wanted to check in. Are you still thinking about improving your website analytics?</p>
+        <p>Here's a quick reminder of what your score revealed: {{blindspot_revealed}}</p>
+        <p>That gap is still there. And every week without addressing it is another week of conversions you can't see.</p>
+        <p>If something held you back, I'd genuinely like to know. Just reply to this email.</p>
+        <p>{{cta_based_on_temperature}}</p>
+        <p>Max</p>
+        <span class="email-cta-tag">CTA: Temperature-based</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header" onclick="toggleEmail(this)">
+        <div class="email-header-left">
+          <span class="email-id">WINBACK-02</span>
+          <span class="email-subject">One last thing</span>
+        </div>
+        <span class="email-timing">Day 5</span>
+        <span class="expand-icon">+</span>
+      </div>
+      <div class="email-body">
+        <p>Hi {{first_name}},</p>
+        <p>This is my last email about your optimization score results.</p>
+        <p>The teams that improve their conversion rates the fastest aren't the ones with the most data. They're the ones who test the most.</p>
+        <p>MatchDay Health ran 15 tests in 90 days and saw a 6x increase in revenue. Norbi at ToForm went from 2% to 8% conversion. Andrew's team saw a 28% lift.</p>
+        <p>None of them had massive budgets. They just had a tool that let them test ideas quickly.</p>
+        <p>Humblytics starts at $19/month. No credit card required for the free trial.</p>
+        <p>Best of luck with your optimization journey.</p>
+        <p>Max<br>Co-founder, Humblytics</p>
+        <span class="email-cta-tag">CTA: Free trial</span>
+      </div>
+      <div class="email-sender">From: Max from Humblytics</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSequence(seq) {
+  var sections = document.querySelectorAll('.sequence-section');
+  var buttons = document.querySelectorAll('.nav-btn');
+  buttons.forEach(function(btn) { btn.classList.remove('active'); });
+  event.target.classList.add('active');
+  if (seq === 'all') {
+    sections.forEach(function(s) { s.classList.add('active'); });
+  } else {
+    sections.forEach(function(s) {
+      if (s.getAttribute('data-sequence') === seq) {
+        s.classList.add('active');
+      } else {
+        s.classList.remove('active');
+      }
+    });
+  }
+}
+function toggleEmail(header) {
+  var body = header.nextElementSibling;
+  var icon = header.querySelector('.expand-icon');
+  if (body.classList.contains('open')) {
+    body.classList.remove('open');
+    icon.textContent = '+';
+  } else {
+    body.classList.add('open');
+    icon.textContent = '-';
+  }
+}
+</script>
+</body>
+</html>

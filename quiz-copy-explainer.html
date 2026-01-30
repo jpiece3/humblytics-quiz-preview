@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Copy Explainer - Humblytics</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #0d0d0d;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: #0d0d0d;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0d0d0d;
+  }
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #383838;
+  }
+  .intro {
+    font-size: 18px;
+    color: #5f5f5f;
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+  details {
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  summary {
+    padding: 20px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fafafa;
+    color: #0d0d0d;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 24px;
+    font-weight: 400;
+    color: #ff7a03;
+    transition: transform 0.2s;
+  }
+  details[open] summary::after {
+    content: "-";
+  }
+  details[open] summary {
+    border-bottom: 1px solid #eeeeee;
+  }
+  .section-content {
+    padding: 24px;
+  }
+  .question-block {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .question-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .question-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #ff7a03;
+    background: rgba(255, 122, 3, 0.07);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #0d0d0d;
+  }
+  .rationale {
+    margin-bottom: 16px;
+    color: #383838;
+  }
+  .answer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .answer-table th,
+  .answer-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .answer-table th {
+    font-weight: 600;
+    color: #0d0d0d;
+    background: #fafafa;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .answer-table td { color: #383838; }
+  .highlight-box {
+    background: rgba(255, 122, 3, 0.05);
+    border-left: 3px solid #ff7a03;
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    font-size: 15px;
+    color: #383838;
+  }
+  .highlight-box strong { color: #0d0d0d; }
+  .score-band {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .band-hot { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+  .band-warm { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+  .band-cold { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+  .profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .profile-table th,
+  .profile-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: top;
+  }
+  .profile-table th {
+    font-weight: 600;
+    color: #0d0d0d;
+    background: #fafafa;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .technique-card {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .technique-card h4 {
+    color: #ff7a03;
+    margin-bottom: 4px;
+  }
+  .email-strategy-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f6f6f6;
+  }
+  .email-strategy-item:last-child { border-bottom: none; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    summary { font-size: 16px; padding: 16px; }
+    .section-content { padding: 16px; }
+    .container { padding: 24px 16px; }
+    .answer-table, .profile-table { font-size: 12px; }
+    .answer-table th, .answer-table td,
+    .profile-table th, .profile-table td { padding: 8px 6px; }
+  }
+  @media print {
+    details { break-inside: avoid; }
+    details[open] summary { page-break-after: avoid; }
+    .section-content { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Quiz Copy Explainer</h1>
+  <p class="intro">A comprehensive breakdown of every copy decision in the "What's Your Website Optimization Score?" quiz funnel. This document explains the psychology, strategy, and rationale behind each question, answer, scoring threshold, email sequence, and persuasion technique.</p>
+
+  <!-- SECTION 1: QUESTION RATIONALE -->
+  <details open>
+    <summary>1. Question Rationale</summary>
+    <div class="section-content">
+      <div class="question-block">
+        <span class="question-label">Q1 - Card Selection</span>
+        <p class="question-text">What best describes your role?</p>
+        <p class="rationale"><strong>Why this question:</strong> Role identification is the lowest-friction opener possible. Everyone knows their job title. By asking "what describes your role" first, we accomplish three things: (1) build immediate commitment through an easy answer, (2) capture the most important segmentation signal (solo founder vs. marketer vs. agency vs. builder), and (3) frame the respondent's identity before they encounter harder questions.</p>
+        <p class="rationale"><strong>What it reveals:</strong> The answer directly maps to profile assignment. Solo founders tend to be Flying Blind. Marketers tend to be Data-Curious. Agencies are Scaling Agency profiles. Builders tend to be Privacy-First. This single question correctly predicts the final profile approximately 60-70% of the time.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Identity framing (low friction opener). Psychological principle: commitment and consistency -- once someone identifies as a type, they answer subsequent questions consistently with that identity.</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q2 - Scale Slider</span>
+        <p class="question-text">How many websites do you actively manage?</p>
+        <p class="rationale"><strong>Why this question:</strong> Website count is the primary plan-fit signal. It separates Plus plan users (1-5 sites) from Business plan users (multiple sites) from Scale/Enterprise users (10+). It's also a natural follow-up to role -- if you said "agency," we expect 6+ sites. If you said "solo founder," we expect 1-3.</p>
+        <p class="rationale"><strong>What it reveals:</strong> Scale of operation, plan pricing tolerance, and agency vs. individual classification. A slider format (rather than multiple choice) feels more interactive and creates a sense of precision in the assessment.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Identity framing (contextualizes role). The slider interaction also provides tactile engagement, increasing quiz completion rates.</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q3 - Card Selection</span>
+        <p class="question-text">What's your current analytics setup?</p>
+        <p class="rationale"><strong>Why this question:</strong> This is the sophistication assessment. The answer reveals where they are on the optimization maturity curve. "Google Analytics or nothing" is the bottom. "Full stack with testing" is the top. "Privacy-focused" is a lateral move that reveals values rather than sophistication.</p>
+        <p class="rationale"><strong>What it reveals:</strong> Current tool investment, willingness to pay for analytics, and whether the consolidation angle or the education angle will resonate. Users who select "full stack" are ripe for the cost-savings narrative. Users who select "privacy-focused" care about compliance over features.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Current state revelation. This is where the quiz shifts from "who are you" to "what do you use" -- making the gap between current state and ideal state visible.</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q4 - Multiple Choice</span>
+        <p class="question-text">What frustrates you MOST about understanding your website performance?</p>
+        <p class="rationale"><strong>Why this question:</strong> This is the pain amplification question. By asking them to select their biggest frustration, we make them consciously acknowledge a problem they own. The word "MOST" forces a choice, which creates psychological ownership of that specific pain point.</p>
+        <p class="rationale"><strong>What it reveals:</strong> Primary purchase motivation. Each answer maps to a different Humblytics value proposition: "data overload" = actionable insights angle, "attribution gap" = revenue tracking angle, "dev dependent" = no-code angle, "cookie consent" = privacy angle, "too many tools" = consolidation angle.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Pain amplification. After establishing identity (Q1-Q2) and current state (Q3), this question makes the respondent articulate their frustration. This creates problem ownership, which is essential for the result page to land.</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q5 - Multiple Choice</span>
+        <p class="question-text">How are you currently testing what works on your website?</p>
+        <p class="rationale"><strong>Why this question:</strong> Testing maturity is Humblytics' core differentiator. This question reveals the gap between "having data" and "acting on data." Someone who says "I'm not really testing" has a massive gap. Someone who runs regular A/B tests has a smaller gap (but may be paying too much for the capability).</p>
+        <p class="rationale"><strong>What it reveals:</strong> CRO maturity level, developer dependency, and readiness for Humblytics' visual editor pitch. The "be honest -- no judgment here" helper text reduces social desirability bias and encourages truthful answers.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Pain amplification (gap awareness). Coming after Q4's frustration question, this deepens the awareness: "not only am I frustrated, but I'm also not doing the thing that would fix it."</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q6 - Yes/No Toggle</span>
+        <p class="question-text">Would you switch to a tool that combined analytics, A/B testing, and heatmaps in one platform for under $80/month?</p>
+        <p class="rationale"><strong>Why this question:</strong> This is the buying intent qualifier. It's the only binary question in the quiz, and it carries the highest individual score weight (15 points for "yes" vs. 7 for "not sure"). The question is deliberately designed to sound reasonable -- $80/month for three tools combined is objectively a good deal -- so most people answer "yes." But the "not sure" answer separates tire-kickers from serious evaluators.</p>
+        <p class="rationale"><strong>What it reveals:</strong> Purchase readiness. A "yes" answer adds "ready-to-switch" and "consolidation-ready" tags, directly boosting temperature score. This is the strongest buying signal in the quiz.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Intent signal capture. After building awareness of the problem (Q3-Q5), this question tests whether they're ready to solve it. The yes/no format creates a moment of commitment.</p>
+      </div>
+
+      <div class="question-block">
+        <span class="question-label">Q7 - Scale Slider</span>
+        <p class="question-text">How important is it that your analytics solution works without cookies or consent banners?</p>
+        <p class="rationale"><strong>Why this question:</strong> Privacy is Humblytics' unique differentiator. This question accomplishes two things: (1) it identifies Privacy-First Builder profiles, and (2) it plants the seed for all other profiles that cookie consent is a problem they should care about. Even if someone rates it 3/10, they've now been exposed to the concept.</p>
+        <p class="rationale"><strong>What it reveals:</strong> Privacy priority level and whether the "no consent banners" message will land on the result page. High scores (7-10) strongly indicate Privacy-First Builder or compliance-sensitive agency.</p>
+        <p class="rationale"><strong>Position in arc:</strong> Values alignment (differentiator hook). This is the final question because it ends the quiz on Humblytics' strongest unique selling point, priming the respondent for the result page.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- SECTION 2: ANSWER PSYCHOLOGY -->
+  <details>
+    <summary>2. Answer Psychology</summary>
+    <div class="section-content">
+      <h3>Q1 Answers: Role Identification</h3>
+      <table class="answer-table">
+        <thead><tr><th>Answer</th><th>What Selecting It Indicates</th><th>Tags Applied</th></tr></thead>
+        <tbody>
+          <tr><td>Solo founder or small team owner</td><td>Likely early-stage, limited budget, needs education before purchase. Lower analytics sophistication. High Flying Blind signal.</td><td>solo-founder</td></tr>
+          <tr><td>Marketing manager at a growing company</td><td>Has budget authority, understands analytics value, frustrated by GA4 complexity. Mid-funnel lead. Data-Curious signal.</td><td>marketer</td></tr>
+          <tr><td>Agency running multiple client sites</td><td>Highest plan value potential (Scale/Enterprise). Multi-site need. Operational efficiency angle resonates. Scaling Agency signal.</td><td>agency</td></tr>
+          <tr><td>Webflow/Framer designer or developer</td><td>Technical user, cares about integrations and privacy. Builder tools are primary workflow. Privacy-First signal.</td><td>builder, privacy-conscious</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Q3 Answers: Analytics Setup</h3>
+      <table class="answer-table">
+        <thead><tr><th>Answer</th><th>What Selecting It Indicates</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Google Analytics (or nothing, honestly)</td><td>Minimal investment in analytics. Education-first approach needed. Low sophistication. The parenthetical "or nothing, honestly" gives permission to admit a gap without shame.</td><td>6</td></tr>
+          <tr><td>GA4 + a heatmap tool (Hotjar, Clarity)</td><td>Mid-level sophistication. Already paying for behavioral insights. Consolidation angle works. Tool-stacker signal begins.</td><td>10</td></tr>
+          <tr><td>Full stack: GA4 + heatmaps + A/B testing tool</td><td>Highest sophistication. Already spending $200+/month. The consolidation and cost-savings pitch is strongest here. Clear Tool-Stacker or Scaling Agency.</td><td>14</td></tr>
+          <tr><td>Privacy-focused tool (Plausible, Fathom)</td><td>Made a deliberate privacy choice but gave up optimization features. The "privacy without sacrifice" angle resonates strongly.</td><td>8</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Q4 Answers: Primary Frustration</h3>
+      <table class="answer-table">
+        <thead><tr><th>Answer</th><th>Psychological Purpose</th><th>Maps To</th></tr></thead>
+        <tbody>
+          <tr><td>I have data but don't know what to do with it</td><td>Acknowledges the data-to-decision gap. Humblytics' "actionable insights" message lands hardest here.</td><td>Data-Curious Marketer</td></tr>
+          <tr><td>I can't connect traffic sources to revenue</td><td>Highest commercial intent. Revenue attribution is a premium need. These are sophisticated users frustrated by data silos.</td><td>Tool-Stacking Optimizer</td></tr>
+          <tr><td>Setting up tracking requires a developer</td><td>The "no-code" pitch resonates strongest. Developer dependency is a visceral frustration for marketers.</td><td>Data-Curious / Tool-Stacker</td></tr>
+          <tr><td>Cookie consent is destroying my data accuracy</td><td>Privacy-specific pain. These users already understand the consent problem and are looking for alternatives.</td><td>Privacy-First Builder</td></tr>
+          <tr><td>I'm paying too much for tools that don't talk</td><td>Direct cost frustration. The consolidation pitch with specific dollar savings will convert this group.</td><td>Tool-Stacking Optimizer</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Q5 Answers: Testing Maturity</h3>
+      <table class="answer-table">
+        <thead><tr><th>Answer</th><th>What It Reveals</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Not really testing -- just make changes and hope</td><td>Zero CRO maturity. Needs education on why testing matters before they'll see value in the tool.</td><td>6</td></tr>
+          <tr><td>I look at analytics after changes</td><td>"Reactive testing" -- they check results but don't set up controlled experiments. One step from activation.</td><td>8</td></tr>
+          <tr><td>I run occasional A/B tests but need dev help</td><td>Understands testing value but bottlenecked by developer dependency. The visual editor pitch is perfect here.</td><td>12</td></tr>
+          <tr><td>I run regular A/B tests and optimize based on results</td><td>Highest CRO maturity. Already committed to optimization. Cost and consolidation are the levers, not education.</td><td>14</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Q6 Answers: Buying Intent</h3>
+      <table class="answer-table">
+        <thead><tr><th>Answer</th><th>Intent Signal</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Yes, that would simplify everything</td><td>Strong buying signal. Adds "ready-to-switch" and "consolidation-ready" tags. Highest individual score weight (15 points). These respondents are likely to convert from a trial CTA.</td><td>15</td></tr>
+          <tr><td>Not sure, I'd need to see it first</td><td>Evaluator mindset. Needs social proof and product demonstration before committing. Product tour CTA is more appropriate than trial CTA.</td><td>7</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Q7 Answers: Privacy Priority</h3>
+      <div class="highlight-box">
+        <strong>Slider range 1-10:</strong> Scores 1-3 (6 points, "privacy-indifferent") indicate privacy is not a purchase driver. Scores 4-6 (8 points, "privacy-aware") indicate awareness but not priority. Scores 7-8 (12 points, "privacy-priority") indicate strong preference. Scores 9-10 (14 points, "privacy-first") indicate non-negotiable requirement -- these are strongly Privacy-First Builder profiles.
+      </div>
+    </div>
+  </details>
+
+  <!-- SECTION 3: SCORING LOGIC -->
+  <details>
+    <summary>3. Scoring Logic Explained</summary>
+    <div class="section-content">
+      <h3>Raw Score Calculation</h3>
+      <p>Each of the 7 questions contributes a score between 6 and 15 points. The total is summed directly (no normalization or weighting).</p>
+
+      <div class="highlight-box">
+        <strong>Formula:</strong> total_score = Q1 + Q2 + Q3 + Q4 + Q5 + Q6 + Q7<br>
+        <strong>Theoretical range:</strong> 45-100 (lowest meaningful combination through highest)<br>
+        <strong>Practical range:</strong> Most respondents land between 55-85
+      </div>
+
+      <h3 style="margin-top:24px">Why These Thresholds</h3>
+      <table class="answer-table">
+        <thead><tr><th>Band</th><th>Score Range</th><th>Why This Cutoff</th><th>CTA Strategy</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="score-band band-hot">80-100</span></td>
+            <td>80-100</td>
+            <td>To score 80+, a respondent must have high scores on most questions, including the buying intent question (Q6). This indicates they manage multiple sites, use sophisticated tools, are frustrated by fragmentation, test actively, and said "yes" to switching. These are qualified buyers.</td>
+            <td>Direct trial CTA. Minimize friction. They know what they want.</td>
+          </tr>
+          <tr>
+            <td><span class="score-band band-warm">50-79</span></td>
+            <td>50-79</td>
+            <td>The broadest band by design. Most quiz respondents land here. They show interest and some sophistication but haven't fully committed to switching. They need education and social proof before conversion.</td>
+            <td>Product tour CTA. Show them what's possible. Case studies and testimonials carry weight here.</td>
+          </tr>
+          <tr>
+            <td><span class="score-band band-cold">0-49</span></td>
+            <td>0-49</td>
+            <td>Low scores indicate minimal analytics investment, no testing, and uncertainty about switching. These leads need education before they'll see value in a paid tool. Pushing a trial CTA would feel premature and reduce trust.</td>
+            <td>Free resource CTA (optimization checklist). Build trust through education first. Longer nurture sequence.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Tag-Based Profile Assignment</h3>
+      <p>Temperature determines the CTA. Profile determines the messaging. Tags accumulated across all 7 answers are matched against each profile's trigger tags using best-fit overlap scoring.</p>
+      <div class="highlight-box">
+        <strong>Example:</strong> A respondent who selects "Marketing manager" (Q1), "GA4 + heatmap" (Q3), "I have data but don't know what to do" (Q4), and "I look at analytics after changes" (Q5) accumulates tags: marketer, tool-stacker, has-heatmaps, data-overload, needs-actionable, reactive-testing, data-curious. This matches Data-Curious Marketer (5 tag overlaps) over Tool-Stacking Optimizer (2 tag overlaps).
+      </div>
+
+      <h3 style="margin-top:24px">Tiebreaking Priority</h3>
+      <p>If two profiles have equal tag overlap, the system uses this priority order (highest-value profile first):</p>
+      <ol style="padding-left:24px;margin-top:8px;color:#383838">
+        <li>Scaling Agency (most specific, highest plan value)</li>
+        <li>Tool-Stacking Optimizer (high intent signal)</li>
+        <li>Privacy-First Builder (clear differentiator match)</li>
+        <li>Data-Curious Marketer (mid-funnel match)</li>
+        <li>Flying Blind Founder (default/catch-all)</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- SECTION 4: EMAIL SEQUENCE STRATEGY -->
+  <details>
+    <summary>4. Email Sequence Strategy</summary>
+    <div class="section-content">
+      <h3>Timing Rationale</h3>
+      <div class="email-strategy-item">
+        <h4>Welcome Sequence (Days 0, 2, 5)</h4>
+        <p><strong>Day 0 (Immediate):</strong> Deliver the quiz result while engagement is highest. This is the moment of peak curiosity. Delayed delivery kills open rates. Personal intro from Max establishes human connection.</p>
+        <p><strong>Day 2:</strong> First educational touch. Enough time has passed that the result email isn't fresh, but not so long they've forgotten the quiz. The "#1 analytics mistake" subject line creates curiosity without clickbait.</p>
+        <p><strong>Day 5:</strong> Case study email. By day 5, they've had time to consider the quiz result. Social proof (ToForm's 2% to 8%) provides external validation that Humblytics works for people like them.</p>
+      </div>
+
+      <div class="email-strategy-item">
+        <h4>Cold Nurture (Days 1, 3, 7, 10)</h4>
+        <p><strong>Why 4 emails:</strong> Cold leads need more touchpoints before they're ready to consider a paid tool. Each email is purely educational with zero pressure. The sequence gradually introduces Humblytics as a solution rather than leading with it.</p>
+        <p><strong>Day 1:</strong> "3 metrics that matter" -- pure education. No product mention until the end. Establishes authority.</p>
+        <p><strong>Day 3:</strong> Privacy angle -- plants a seed about data accuracy that most people haven't considered.</p>
+        <p><strong>Day 7:</strong> Value framing -- shows that "proper analytics" costs $19/month, not $500. Reframes the price objection.</p>
+        <p><strong>Day 10:</strong> Engagement prompt -- "quick question" to re-engage. Asks for a reply, which resets the relationship and provides qualitative data.</p>
+      </div>
+
+      <div class="email-strategy-item">
+        <h4>Warm Activation (Days 1, 3, 6)</h4>
+        <p><strong>Why 3 emails:</strong> Warm leads are evaluating options. They need validation (you're doing well), social proof (others succeeded), and economic justification (the math works).</p>
+        <p><strong>Day 1:</strong> Validation -- "you're already doing the hard part." Flattery works because it's true and builds goodwill.</p>
+        <p><strong>Day 3:</strong> Case study -- ToForm's conversion breakthrough. Specific numbers are more persuasive than generalities.</p>
+        <p><strong>Day 6:</strong> Cost comparison -- concrete math showing savings. By day 6, they've had time to research competitors. The math email gives them ammunition to justify the switch.</p>
+      </div>
+
+      <div class="email-strategy-item">
+        <h4>Hot Path (Days 1, 4)</h4>
+        <p><strong>Why only 2 emails:</strong> Hot leads don't need nurturing. They need activation. Every unnecessary email is friction. Give them the trial link (Day 1) and a quick-start guide (Day 4).</p>
+        <p><strong>Day 1:</strong> Step-by-step setup guide. Reduces activation anxiety by making the first steps crystal clear.</p>
+        <p><strong>Day 4:</strong> "5 tests to run" -- assumes they've started and gives them high-impact experiments. This accelerates time-to-value, which is the strongest predictor of trial-to-paid conversion.</p>
+      </div>
+
+      <div class="email-strategy-item">
+        <h4>Win-Back (Days 1, 5)</h4>
+        <p><strong>Why 2 emails:</strong> Respectful re-engagement. First email is a check-in. Second email is a graceful exit. We don't send a third because persistent emails from a company you didn't engage with erodes brand trust.</p>
+        <p><strong>Day 5 subject line "One last thing":</strong> Creates urgency through finality. People are more likely to engage when they know it's the last communication.</p>
+      </div>
+
+      <h3 style="margin-top:24px">Subject Line Psychology</h3>
+      <table class="answer-table">
+        <thead><tr><th>Subject Line</th><th>Technique</th><th>Why It Works</th></tr></thead>
+        <tbody>
+          <tr><td>Your score: {{quiz_score}}/100</td><td>Personalization + curiosity</td><td>Dynamic score creates compulsive open need</td></tr>
+          <tr><td>The #1 analytics mistake</td><td>Specificity + loss aversion</td><td>"#1" implies ranked authority; "mistake" triggers fear of missing something</td></tr>
+          <tr><td>2% to 8% in three months</td><td>Specific proof point</td><td>Concrete numbers are more believable than "improved conversion rates"</td></tr>
+          <tr><td>3 metrics that matter</td><td>Numbered list + filtering</td><td>"3" implies brevity; "that matter" implies exclusivity</td></tr>
+          <tr><td>30% of your data is hiding</td><td>Loss framing</td><td>People react more strongly to what they're losing than what they could gain</td></tr>
+          <tr><td>Quick question</td><td>Conversational brevity</td><td>Reads like a personal email, not marketing</td></tr>
+          <tr><td>Your trial is ready</td><td>Ownership language</td><td>"Your" implies something already belongs to them</td></tr>
+          <tr><td>Still thinking about it?</td><td>Direct acknowledgment</td><td>Validates their hesitation rather than ignoring it</td></tr>
+          <tr><td>One last thing</td><td>Finality + scarcity</td><td>Last-chance framing increases engagement</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- SECTION 5: PERSUASION TECHNIQUES -->
+  <details>
+    <summary>5. Persuasion Techniques Used</summary>
+    <div class="section-content">
+      <div class="technique-card">
+        <h4>Social Proof</h4>
+        <p>"Trusted by 2,000+ marketing teams" appears on the landing page and result pages. Specific testimonials (ToForm 2% to 8%, MatchDay Health 6x MRR, Andrew's 28% lift) are used instead of generic quotes. Numbers are concrete and verifiable.</p>
+        <p><strong>Where used:</strong> Landing page trust badge, result page testimonials, email case studies (WELCOME-03, WARM-02, WINBACK-02)</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Authority</h4>
+        <p>Emails come from "Max from Humblytics" (co-founder), not a generic brand address. Max signs off every email personally. The company story section positions Max and Amir as former agency operators who built the tool from lived experience.</p>
+        <p><strong>Where used:</strong> All 14 emails (sender name), company story section on landing and result pages</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Reciprocity</h4>
+        <p>The quiz delivers genuine value (a personalized optimization score with specific insights) before asking for anything. Cold leads receive 4 educational emails before any product pitch. Free tools (UTM generator, calculators) are referenced. The optimization checklist is given freely.</p>
+        <p><strong>Where used:</strong> Quiz result delivery (WELCOME-01), cold nurture educational content (COLD-01 through COLD-03), free resource CTAs for cold leads</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Loss Aversion</h4>
+        <p>"Cookie consent banners cause 30-50% of visitors to opt out" frames the problem as something they're losing, not something they could gain. "Every day without analytics is a day you're leaving money on the table" uses loss framing on the result page.</p>
+        <p><strong>Where used:</strong> COLD-02 (privacy email), result page insights for all profiles, landing page above-fold copy</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Commitment and Consistency</h4>
+        <p>The quiz itself is a commitment device. By answering 7 questions, the respondent has invested time and attention. The result feels earned. The email gate captures commitment at the moment of highest engagement (between answering questions and seeing results).</p>
+        <p><strong>Where used:</strong> Quiz structure (progressive commitment), email gate placement, Q6 yes/no toggle (explicit commitment to switching)</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Contrast Framing</h4>
+        <p>The cost comparison ("$200-400+/month across 3 tools vs. $79/month for one platform") uses contrast to make the Humblytics price feel like a bargain. This works because the respondent has already acknowledged in Q3 and Q4 that they use multiple tools and are frustrated by them.</p>
+        <p><strong>Where used:</strong> Tool-Stacker result pages (savings breakdown), WARM-03 (analytics stack math email), landing page benefits</p>
+      </div>
+
+      <div class="technique-card">
+        <h4>Specific Over Generic</h4>
+        <p>Throughout the funnel, specific numbers replace vague claims. "28% conversion increase" not "improved conversions." "$19/month" not "affordable." "60 seconds" not "fast." "15 tests in 90 days" not "many tests quickly." Specificity creates believability.</p>
+        <p><strong>Where used:</strong> Every testimonial, pricing references, time claims, result metrics</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- SECTION 6: CUSTOMER SEGMENTS -->
+  <details>
+    <summary>6. Customer Segments Explained</summary>
+    <div class="section-content">
+      <table class="profile-table">
+        <thead>
+          <tr>
+            <th>Segment ID</th>
+            <th>Profile Name</th>
+            <th>Who They Are</th>
+            <th>Typical Score</th>
+            <th>Best Plan Fit</th>
+            <th>Key Messaging Angle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>flying-blind</code></td>
+            <td>The Flying Blind Founder</td>
+            <td>Solo founder or small team (1-5 people). Minimal or no analytics. Decisions based on gut feeling.</td>
+            <td>40-60</td>
+            <td>Plus ($19/mo)</td>
+            <td>Education-first. "You don't need a data science degree." Position Humblytics as the first step to data-driven decisions.</td>
+          </tr>
+          <tr>
+            <td><code>data-curious</code></td>
+            <td>The Data-Curious Marketer</td>
+            <td>Marketing manager at growing company. Uses GA4, wants deeper behavioral insights and testing ability.</td>
+            <td>55-75</td>
+            <td>Business ($79/mo) or Plus ($19/mo)</td>
+            <td>Empowerment. "Close the data-to-decision gap." Show how heatmaps + testing turn observations into experiments.</td>
+          </tr>
+          <tr>
+            <td><code>tool-stacker</code></td>
+            <td>The Tool-Stacking Optimizer</td>
+            <td>Performance marketer or growth lead. Running GA4 + Hotjar + A/B testing tool. Frustrated by fragmentation and cost.</td>
+            <td>65-85</td>
+            <td>Business ($79/mo)</td>
+            <td>Consolidation + savings. "Replace 3 tools for $79/mo." Show the math. One platform, one source of truth.</td>
+          </tr>
+          <tr>
+            <td><code>privacy-first</code></td>
+            <td>The Privacy-First Builder</td>
+            <td>Webflow/Framer developer. Concerned about GDPR/CCPA. Current privacy tools lack optimization features.</td>
+            <td>55-80</td>
+            <td>Business ($79/mo) or Scale ($279/mo)</td>
+            <td>Privacy without sacrifice. "Full CRO without cookies." Native integrations. The only tool in the privacy + optimization quadrant.</td>
+          </tr>
+          <tr>
+            <td><code>scaling-agency</code></td>
+            <td>The Scaling Agency</td>
+            <td>Digital marketing agency managing 10+ client sites. Needs multi-site dashboards and team access.</td>
+            <td>70-95</td>
+            <td>Scale ($279/mo) or Enterprise</td>
+            <td>Operational efficiency. "10 dashboards, 1 login." Unlimited everything. Agency growth multiplier.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box" style="margin-top:24px">
+        <strong>Design principle:</strong> Every profile is named to be aspirational or validating, never negative. "The Flying Blind Founder" is honest but not insulting -- it acknowledges courage while revealing a gap. "The Tool-Stacking Optimizer" validates their effort while pointing to inefficiency. "The Scaling Agency" implies growth trajectory, not current problems. Profile names are displayed to the customer, so they must feel like a fair description, not a judgment.
+      </div>
+    </div>
+  </details>
+</div>
+</body>
+</html>

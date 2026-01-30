@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Report | Humblytics Quiz Funnel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #ff7a03;
+      --color-primary-dark: #e86e00;
+      --color-bg: #fafafa;
+      --color-surface: #ffffff;
+      --color-border: #e5e5e5;
+      --color-text-primary: #0d0d0d;
+      --color-text-secondary: #383838;
+      --color-text-muted: #5f5f5f;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+      border-radius: 4px;
+      padding: 4px 10px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+
+    .section {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .section h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f6f6f6;
+      border: 1px solid var(--color-border);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+    }
+
+    td {
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 122, 3, 0.08);
+      color: var(--color-primary-dark);
+      margin: 2px 3px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .metric-card {
+      background: #f9f9f9;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-card .metric-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--color-primary);
+      display: block;
+    }
+
+    .metric-card .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--color-primary);
+      padding: 16px 20px;
+      margin: 16px 0;
+      background: rgba(255, 122, 3, 0.03);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .quote-block p {
+      font-style: italic;
+      margin: 0 0 8px;
+    }
+
+    .quote-block cite {
+      font-style: normal;
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .positioning-map {
+      font-family: monospace;
+      font-size: 12px;
+      background: #f6f6f6;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.4;
+      margin: 16px 0;
+    }
+
+    .highlight {
+      background: rgba(255, 122, 3, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .toc {
+      background: #f9f9f9;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 24px 32px;
+      margin-bottom: 32px;
+    }
+
+    .toc h3 {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin: 0 0 12px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      columns: 2;
+    }
+
+    .toc li {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .toc a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 24px 16px; }
+      .section { padding: 20px; }
+      .header h1 { font-size: 24px; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .toc ol { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <span class="header-badge">Research Report</span>
+      <h1>Humblytics Quiz Funnel</h1>
+      <p>"What's Your Website Optimization Score?" -- Generated January 29, 2026</p>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <h3>Contents</h3>
+      <ol>
+        <li><a href="#overview">Business Overview</a></li>
+        <li><a href="#voice">Brand Voice</a></li>
+        <li><a href="#segments">Customer Segments</a></li>
+        <li><a href="#profiles">Customer Profiles</a></li>
+        <li><a href="#angles">Psychological Angles</a></li>
+        <li><a href="#seo">SEO Keywords</a></li>
+        <li><a href="#competitive">Competitive Landscape</a></li>
+        <li><a href="#visual">Visual Identity</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#intelligence">Market Intelligence</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. Business Overview -->
+    <div class="section" id="overview">
+      <h2>1. Business Overview</h2>
+      <table>
+        <tr><th style="width:200px">Field</th><th>Details</th></tr>
+        <tr><td><strong>Business Name</strong></td><td>Humblytics</td></tr>
+        <tr><td><strong>Business Model</strong></td><td>SaaS (Software-as-a-Service)</td></tr>
+        <tr><td><strong>Website</strong></td><td><a href="https://humblytics.com" target="_blank" style="color:var(--color-primary);">humblytics.com</a></td></tr>
+        <tr><td><strong>Founded By</strong></td><td>Max and Amir (bootstrapped two-person team)</td></tr>
+        <tr><td><strong>Core Product</strong></td><td>Privacy-first conversion optimization platform combining analytics, heatmaps, A/B split testing, and funnel tracking</td></tr>
+        <tr><td><strong>Tagline</strong></td><td>"Run A/B Tests Without Developers"</td></tr>
+        <tr><td><strong>Hero Headline</strong></td><td>"Run conversion experiments without waiting on developers."</td></tr>
+        <tr><td><strong>Trust Signal</strong></td><td>Trusted by 2,000+ marketing teams</td></tr>
+        <tr><td><strong>Trial Offer</strong></td><td>14-Day Trial (no credit card required)</td></tr>
+      </table>
+
+      <h3>Pricing Plans</h3>
+      <table>
+        <tr><th>Plan</th><th>Price</th><th>Events</th><th>Websites</th><th>A/B Tests</th><th>Heatmaps</th><th>Extras</th></tr>
+        <tr><td><strong>Plus</strong></td><td>$19/mo</td><td>10K</td><td>5</td><td>1</td><td>1</td><td>Revenue tracking, Cross-domain</td></tr>
+        <tr><td><strong>Business</strong></td><td>$79/mo</td><td>500K</td><td>Unlimited</td><td>5</td><td>5</td><td>Revenue tracking, Cross-domain</td></tr>
+        <tr><td><strong>Scale</strong></td><td>$279/mo</td><td>1M</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>5 Team Members, API access</td></tr>
+        <tr><td><strong>Enterprise</strong></td><td>Custom</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Custom API, Priority Support, SOC II</td></tr>
+      </table>
+
+      <h3>Core Features</h3>
+      <div class="metric-grid">
+        <div class="metric-card"><span class="metric-label">Analytics</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Traffic, Clicks, Forms, UTM</span></div>
+        <div class="metric-card"><span class="metric-label">A/B Testing</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Visual Editor, 60-Second Deploy</span></div>
+        <div class="metric-card"><span class="metric-label">Heatmaps</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Clicks + Scroll Depth</span></div>
+        <div class="metric-card"><span class="metric-label">Funnels</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Journey Mapping, Drop-off</span></div>
+        <div class="metric-card"><span class="metric-label">Revenue</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Stripe Integration</span></div>
+        <div class="metric-card"><span class="metric-label">Privacy</span><span class="metric-value" style="font-size:14px;margin-top:6px;">Cookieless, GDPR/CCPA</span></div>
+      </div>
+    </div>
+
+    <!-- 2. Brand Voice -->
+    <div class="section" id="voice">
+      <h2>2. Brand Voice</h2>
+      <table>
+        <tr><th>Dimension</th><th>Characterization</th></tr>
+        <tr><td><strong>Primary Tone</strong></td><td>Confident, direct, anti-complexity</td></tr>
+        <tr><td><strong>Secondary Tone</strong></td><td>Empowering, slightly rebellious against enterprise bloat</td></tr>
+        <tr><td><strong>Formality</strong></td><td>Casual-professional (approachable but credible)</td></tr>
+        <tr><td><strong>Emotional Register</strong></td><td>Frustration-to-relief narrative arc</td></tr>
+        <tr><td><strong>POV</strong></td><td>Second person ("you") -- speaks directly to the reader's pain</td></tr>
+      </table>
+
+      <h3>Key Phrases (From Website)</h3>
+      <ul>
+        <li>"Run conversion experiments without waiting on developers."</li>
+        <li>"Make changes in our visual editor and deploy in 60 seconds - no code required."</li>
+        <li>"You're in another meeting explaining why conversions dropped."</li>
+        <li>"GA4 shows traffic is up. But something's breaking between click and purchase."</li>
+        <li>"Then fix it. Today. Not next sprint."</li>
+        <li>"From random hunches to confident conversion wins."</li>
+        <li>"Test Today. See Results Tomorrow."</li>
+        <li>"Your Stack. Our Script. No Drama."</li>
+      </ul>
+
+      <h3>Narrative Pattern</h3>
+      <ol>
+        <li><strong>Paint the pain</strong> -- "You're in another meeting explaining why conversions dropped."</li>
+        <li><strong>Identify the blocker</strong> -- "You can't test it without filing a ticket, waiting two weeks..."</li>
+        <li><strong>Introduce the shift</strong> -- "Humblytics changes this."</li>
+        <li><strong>Show the outcome</strong> -- "Track every click, form submission, and conversion automatically."</li>
+        <li><strong>Remove friction</strong> -- "No credit card required."</li>
+      </ol>
+    </div>
+
+    <!-- 3. Customer Segments (Temperature) -->
+    <div class="section" id="segments">
+      <h2>3. Customer Segments (Temperature)</h2>
+
+      <h3>HOT -- Ready to Buy</h3>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Profile</strong></td><td>Currently paying for multiple tools, frustrated with fragmentation, actively searching for a consolidated alternative</td></tr>
+        <tr><td><strong>Buying Signal</strong></td><td>Searching for "hotjar alternative", "replace Google Analytics", "all-in-one analytics tool"</td></tr>
+        <tr><td><strong>Core Pain</strong></td><td>Paying $200-500+/mo across 3-4 tools, stitching data together manually</td></tr>
+        <tr><td><strong>Best Message</strong></td><td>"You're paying for 3 tools when you need 1. Replace your entire optimization stack for $19/month."</td></tr>
+      </table>
+
+      <h3>WARM -- Considering Options</h3>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Profile</strong></td><td>Knows they need better analytics, using GA4 but frustrated with complexity</td></tr>
+        <tr><td><strong>Buying Signal</strong></td><td>Searching for "best website analytics", "easy A/B testing", "GA4 alternative"</td></tr>
+        <tr><td><strong>Core Pain</strong></td><td>GA4 is confusing, wants to run tests but depends on developers</td></tr>
+        <tr><td><strong>Best Message</strong></td><td>"Stop staring at GA4 dashboards wondering what to do next."</td></tr>
+      </table>
+
+      <h3>COLD -- Problem-Aware</h3>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Profile</strong></td><td>Minimal analytics, making decisions on gut feeling</td></tr>
+        <tr><td><strong>Buying Signal</strong></td><td>Searching for "how to improve website conversions", "why is my website not converting"</td></tr>
+        <tr><td><strong>Core Pain</strong></td><td>Doesn't know what's working or broken, spending on ads with no visibility</td></tr>
+        <tr><td><strong>Best Message</strong></td><td>"You have a website. You're spending on ads. But do you actually know what happens after someone clicks?"</td></tr>
+      </table>
+    </div>
+
+    <!-- 4. Customer Profiles -->
+    <div class="section" id="profiles">
+      <h2>4. Customer Profiles</h2>
+
+      <h3>Profile 1: The Flying Blind Founder</h3>
+      <p><span class="tag">solo-founder</span> <span class="tag">no-testing</span> <span class="tag">basic-analytics</span> <span class="tag">beginner</span></p>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Who</strong></td><td>Solo founder or small team (1-5 people), minimal or no analytics</td></tr>
+        <tr><td><strong>Current Tools</strong></td><td>Maybe free GA4 (barely checked), no heatmaps, no testing</td></tr>
+        <tr><td><strong>Key Pain</strong></td><td>No idea which pages or CTAs are working; spending on ads without tracking ROI</td></tr>
+        <tr><td><strong>Best Plan</strong></td><td><span class="highlight">Plus ($19/mo)</span></td></tr>
+      </table>
+
+      <h3>Profile 2: The Data-Curious Marketer</h3>
+      <p><span class="tag">marketer</span> <span class="tag">data-overload</span> <span class="tag">reactive-testing</span> <span class="tag">data-curious</span> <span class="tag">needs-actionable</span></p>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Who</strong></td><td>Marketing manager at a growing company, uses GA4 but wants deeper insights</td></tr>
+        <tr><td><strong>Current Tools</strong></td><td>GA4, maybe Google Tag Manager, possibly free Hotjar tier</td></tr>
+        <tr><td><strong>Key Pain</strong></td><td>GA4 shows traffic but not behavior; wants to run A/B tests but needs developer help</td></tr>
+        <tr><td><strong>Best Plan</strong></td><td><span class="highlight">Plus ($19/mo) or Business ($79/mo)</span></td></tr>
+      </table>
+
+      <h3>Profile 3: The Tool-Stacking Optimizer</h3>
+      <p><span class="tag">tool-stacker</span> <span class="tag">tool-fatigue</span> <span class="tag">has-testing</span> <span class="tag">has-heatmaps</span> <span class="tag">cost-conscious</span></p>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Who</strong></td><td>Performance marketer or growth lead, running analytics + heatmaps + A/B testing across separate tools</td></tr>
+        <tr><td><strong>Current Tools</strong></td><td>GA4 + Hotjar/FullStory + VWO/Optimizely</td></tr>
+        <tr><td><strong>Key Pain</strong></td><td>Paying $200-600+/mo across 3-4 separate tools; data silos, integration headaches</td></tr>
+        <tr><td><strong>Best Plan</strong></td><td><span class="highlight">Business ($79/mo)</span></td></tr>
+      </table>
+
+      <h3>Profile 4: The Privacy-First Builder</h3>
+      <p><span class="tag">privacy-conscious</span> <span class="tag">privacy-first</span> <span class="tag">privacy-priority</span> <span class="tag">consent-issues</span> <span class="tag">builder</span></p>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Who</strong></td><td>Webflow or Framer developer/designer, concerned about GDPR/CCPA</td></tr>
+        <tr><td><strong>Current Tools</strong></td><td>Plausible or Fathom, basic Framer analytics</td></tr>
+        <tr><td><strong>Key Pain</strong></td><td>Cookie consent destroys data accuracy by 30-50%; privacy tools lack heatmaps and A/B testing</td></tr>
+        <tr><td><strong>Best Plan</strong></td><td><span class="highlight">Business ($79/mo) or Scale ($279/mo)</span></td></tr>
+      </table>
+
+      <h3>Profile 5: The Scaling Agency</h3>
+      <p><span class="tag">agency</span> <span class="tag">agency-scale</span> <span class="tag">enterprise-scale</span></p>
+      <table>
+        <tr><th style="width:160px">Attribute</th><th>Details</th></tr>
+        <tr><td><strong>Who</strong></td><td>Digital marketing or web design agency managing 10+ client websites</td></tr>
+        <tr><td><strong>Current Tools</strong></td><td>Mix of GA4, Hotjar, various testing tools per client</td></tr>
+        <tr><td><strong>Key Pain</strong></td><td>Separate tool accounts for each client; no unified dashboard; reporting takes hours</td></tr>
+        <tr><td><strong>Best Plan</strong></td><td><span class="highlight">Scale ($279/mo) or Enterprise (custom)</span></td></tr>
+      </table>
+    </div>
+
+    <!-- 5. Psychological Angles -->
+    <div class="section" id="angles">
+      <h2>5. Psychological Angles</h2>
+
+      <h3>Angle 1: Tool Consolidation (Primary)</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"You're paying for 3 tools when you need 1."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>GA4 + Hotjar + VWO/Optimizely = $200-400+/mo in separate tools that don't share data</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Replace your entire analytics + heatmap + testing stack for $19/month"</td></tr>
+        <tr><td><strong>Target</strong></td><td>Tool-Stacking Optimizer, Scaling Agency</td></tr>
+      </table>
+
+      <h3>Angle 2: Developer Independence</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"Run A/B tests without filing a dev ticket."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>Every test requires engineering involvement: 2-week sprint cycle, competing priorities</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Visual editor lets you swap headlines, images, or CTAs with a click. Deploy in 60 seconds."</td></tr>
+        <tr><td><strong>Target</strong></td><td>Data-Curious Marketer, Tool-Stacking Optimizer</td></tr>
+      </table>
+
+      <h3>Angle 3: Privacy Without Sacrifice</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"Stop losing 30% of your data to cookie consent banners."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>Cookie consent opt-out rates average 30-50%. Every decision is based on incomplete data.</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Tracks the full customer journey without cookies. No consent banners. GDPR/CCPA compliant."</td></tr>
+        <tr><td><strong>Target</strong></td><td>Privacy-First Builder, Data-Curious Marketer</td></tr>
+      </table>
+
+      <h3>Angle 4: The Data-to-Decision Gap</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"You have analytics. You just can't use them."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>GA4 gives 400 reports but no clear answer to "what should I change?"</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Shows where visitors drop off, what they click, how far they scroll -- then test fixes right there."</td></tr>
+        <tr><td><strong>Target</strong></td><td>Flying Blind Founder, Data-Curious Marketer</td></tr>
+      </table>
+
+      <h3>Angle 5: Agency Growth Efficiency</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"10 client dashboards. 1 login. Zero excuses."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>Agencies juggle separate tool accounts, billing cycles, logins. Reporting takes hours.</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Unlimited websites, unlimited tests, team member access, and API. One platform."</td></tr>
+        <tr><td><strong>Target</strong></td><td>Scaling Agency</td></tr>
+      </table>
+
+      <h3>Angle 6: Revenue Attribution</h3>
+      <table>
+        <tr><td><strong>Hook</strong></td><td>"Know which headlines make money, not just clicks."</td></tr>
+        <tr><td><strong>Pain</strong></td><td>Most analytics track pageviews and clicks but can't tie A/B test variations to actual revenue.</td></tr>
+        <tr><td><strong>Proof</strong></td><td>"Stripe integration ties every sale back to its source. Revenue impact per experiment."</td></tr>
+        <tr><td><strong>Target</strong></td><td>Tool-Stacking Optimizer, Scaling Agency</td></tr>
+      </table>
+    </div>
+
+    <!-- 6. SEO Keywords -->
+    <div class="section" id="seo">
+      <h2>6. SEO Keywords</h2>
+
+      <h3>Primary Keywords (High Intent)</h3>
+      <table>
+        <tr><th>Keyword</th><th>Search Volume</th><th>KD</th><th>CPC</th><th>Intent</th></tr>
+        <tr><td>website analytics tool</td><td>1,900</td><td>100</td><td>$26.64</td><td>Commercial</td></tr>
+        <tr><td>conversion rate optimization tool</td><td>18,100</td><td>21</td><td>$34.19</td><td>Commercial</td></tr>
+        <tr><td>website optimization</td><td>1,600</td><td>63</td><td>$25.62</td><td>Commercial</td></tr>
+        <tr><td>split testing software</td><td>480</td><td>30</td><td>$39.40</td><td>Commercial</td></tr>
+        <tr><td>heatmap tool</td><td>480</td><td>58</td><td>$23.36</td><td>Transactional</td></tr>
+        <tr><td>A/B testing tool</td><td>140</td><td>31</td><td>$75.04</td><td>Transactional</td></tr>
+      </table>
+
+      <h3>Low-Hanging Fruit (Low KD)</h3>
+      <table>
+        <tr><th>Keyword</th><th>Volume</th><th>KD</th><th>Opportunity</th></tr>
+        <tr><td>hotjar alternative</td><td>--</td><td>2</td><td>Extremely low competition</td></tr>
+        <tr><td>cookieless analytics</td><td>40</td><td>11</td><td>Privacy differentiator</td></tr>
+        <tr><td>webflow analytics</td><td>260</td><td>10</td><td>Native integration angle</td></tr>
+        <tr><td>conversion optimization platform</td><td>--</td><td>8</td><td>Direct product match</td></tr>
+        <tr><td>framer analytics</td><td>110</td><td>--</td><td>Builder audience</td></tr>
+      </table>
+    </div>
+
+    <!-- 7. Competitive Landscape -->
+    <div class="section" id="competitive">
+      <h2>7. Competitive Landscape</h2>
+
+      <h3>Top Competitors (by keyword intersection)</h3>
+      <table>
+        <tr><th>Competitor</th><th>Intersecting KWs</th><th>Avg Position</th><th>Category</th></tr>
+        <tr><td>HubSpot</td><td>88</td><td>27.1</td><td>Marketing suite</td></tr>
+        <tr><td>Matomo</td><td>53</td><td>36.9</td><td>Open-source privacy analytics</td></tr>
+        <tr><td>Usermaven</td><td>52</td><td>23.8</td><td>Privacy-first analytics + funnels</td></tr>
+        <tr><td>Adobe</td><td>52</td><td>43.1</td><td>Enterprise analytics</td></tr>
+        <tr><td>DashThis</td><td>48</td><td>19.7</td><td>Marketing dashboard</td></tr>
+        <tr><td>Mouseflow</td><td>45</td><td>21.5</td><td>Session replay + heatmaps</td></tr>
+      </table>
+
+      <h3>Positioning Map</h3>
+      <div class="positioning-map">                    SIMPLE / NO-CODE
+                         |
+           Fathom   <strong>Humblytics</strong>   Crazy Egg
+           Plausible     |        Mouseflow
+                         |
+  PRIVACY ONLY --------- + --------- FULL CRO
+                         |
+           Matomo        |        VWO
+           Piwik PRO     |        AB Tasty
+                         |
+                    COMPLEX / DEVELOPER-HEAVY
+                         |
+                   Optimizely    FullStory
+                   Contentsquare  GA4</div>
+      <p><strong>Humblytics occupies the unique quadrant</strong>: Simple/No-Code + Full CRO + Privacy-First. No other tool sits in this exact position.</p>
+
+      <h3>Key Positioning Opportunities</h3>
+      <ol>
+        <li><strong>"The Google Optimize Replacement"</strong> -- Massive unserved market since Google Optimize shut down in 2023.</li>
+        <li><strong>"Hotjar + Optimizely in One"</strong> -- Tool consolidation narrative resonates with cost-conscious teams.</li>
+        <li><strong>"The Marketer's Testing Tool"</strong> -- Position against developer-dependent platforms.</li>
+        <li><strong>"Privacy Without Compromise"</strong> -- Unlike Plausible/Fathom (no CRO), Humblytics gives you BOTH.</li>
+      </ol>
+    </div>
+
+    <!-- 8. Visual Identity -->
+    <div class="section" id="visual">
+      <h2>8. Visual Identity</h2>
+      <table>
+        <tr><th>Element</th><th>Value</th></tr>
+        <tr><td><strong>Primary Color</strong></td><td><span style="display:inline-block;width:16px;height:16px;background:#ff7a03;border-radius:3px;vertical-align:middle;margin-right:6px;"></span> #ff7a03 (Orange)</td></tr>
+        <tr><td><strong>Dark Color</strong></td><td><span style="display:inline-block;width:16px;height:16px;background:#0d0d0d;border-radius:3px;vertical-align:middle;margin-right:6px;"></span> Near-black for headings and text</td></tr>
+        <tr><td><strong>Font</strong></td><td>Inter (full family)</td></tr>
+        <tr><td><strong>Design Mode</strong></td><td><span class="highlight">Sharp</span> -- Clean lines, high contrast, professional confidence</td></tr>
+        <tr><td><strong>Visual Personality</strong></td><td>Modern SaaS, dashboard-centric imagery, high contrast orange-on-dark CTAs</td></tr>
+        <tr><td><strong>Motion Style</strong></td><td>Subtle transitions, hover states, scroll-triggered reveals</td></tr>
+        <tr><td><strong>Decorative Elements</strong></td><td>Minimal -- UI screenshots and dashboards serve as primary visual interest</td></tr>
+      </table>
+    </div>
+
+    <!-- 9. Testimonials -->
+    <div class="section" id="testimonials">
+      <h2>9. Customer Testimonials</h2>
+
+      <div class="quote-block">
+        <p>"We saw our landing page booking conversion rates skyrocket from a modest 2% to 8% in just three months with their A/B testing feature."</p>
+        <cite>-- Norbi, Founder, ToForm | <strong>4x conversion increase in 3 months</strong></cite>
+      </div>
+
+      <div class="quote-block">
+        <p>"The easy-to-use A/B testing feature helped us increase conversion rates by 28% on our latest project."</p>
+        <cite>-- Andrew, Co-Founder, Dedication Agents | <strong>28% conversion rate increase</strong></cite>
+      </div>
+
+      <div class="quote-block">
+        <p>"Humblytics is our preferred analytics tool for our agency and clients. Unmatched in speed, robustness, and user experience."</p>
+        <cite>-- Diego, Founder, Reflow</cite>
+      </div>
+
+      <div class="quote-block">
+        <p>"I'm a sales funnel designer working mostly with Framer and Webflow... it's been a game-changer."</p>
+        <cite>-- Antoine Joly, Chief Funnel Designer</cite>
+      </div>
+
+      <div class="quote-block">
+        <p>"Simple, straightforward analytics that clients love. Humblytics brings clarity to the chaos."</p>
+        <cite>-- Shane, Founder, Waking Digital</cite>
+      </div>
+
+      <h3>Case Study: MatchDay Health</h3>
+      <div class="metric-grid">
+        <div class="metric-card"><span class="metric-value">6x</span><span class="metric-label">MRR Increase</span></div>
+        <div class="metric-card"><span class="metric-value">+300%</span><span class="metric-label">Leads Generated</span></div>
+        <div class="metric-card"><span class="metric-value">3x</span><span class="metric-label">Appointments Booked</span></div>
+        <div class="metric-card"><span class="metric-value">15</span><span class="metric-label">Tests in 90 Days</span></div>
+      </div>
+      <p>Heatmaps showed 70% of users never scrolled to see the booking button. They moved it. Conversion jumped immediately. Then they ran 15 tests in 90 days -- without the dev team touching a single one.</p>
+    </div>
+
+    <!-- 10. Market Intelligence -->
+    <div class="section" id="intelligence">
+      <h2>10. Market Intelligence Summary</h2>
+
+      <h3>Industry Trends (2026)</h3>
+      <ol>
+        <li><strong>Privacy regulation intensifying</strong> -- GDPR enforcement deepening, new state-level US privacy laws. Cookie consent becoming a "tax" on analytics accuracy.</li>
+        <li><strong>AI-powered analytics becoming table stakes</strong> -- 75% of marketing decisions predicted to be influenced by AI-powered analytics by 2026.</li>
+        <li><strong>No-code/low-code testing explosion</strong> -- Democratization of experimentation away from developer teams.</li>
+        <li><strong>Post-Google Optimize vacuum</strong> -- Shut down in 2023. Many teams still haven't found a replacement.</li>
+        <li><strong>Tool consolidation demand</strong> -- Teams tired of "tool sprawl" -- multiple subscriptions for analytics, heatmaps, testing, and funnels.</li>
+        <li><strong>First-party data priority</strong> -- Cookieless tracking and server-side analytics becoming essential.</li>
+      </ol>
+
+      <h3>Quiz Funnel Strategic Angle</h3>
+      <p>The quiz "What's Your Website Optimization Score?" diagnoses which segment the user falls into based on their current tools, pain level, and sophistication. It scores them on a 0-100 optimization readiness scale and recommends the specific Humblytics plan that matches their profile.</p>
+      <ul>
+        <li><strong>Hot leads</strong> get pricing comparison and direct trial CTA</li>
+        <li><strong>Warm leads</strong> get feature education and product tour</li>
+        <li><strong>Cold leads</strong> get problem awareness and educational content</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

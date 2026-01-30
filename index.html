@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Preview - Humblytics Quiz Funnel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #0d0d0d;
+    line-height: 1.6;
+  }
+  .header {
+    padding: 48px 24px 32px;
+    text-align: center;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .header-brand {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #ff7a03;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: #5f5f5f;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .preview-card {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .preview-card:hover {
+    border-color: #ff7a03;
+    box-shadow: 0 4px 12px rgba(255, 122, 3, 0.1), 0 1px 3px rgba(30, 40, 60, 0.06);
+  }
+  .card-number {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ff7a03;
+    background: rgba(255, 122, 3, 0.07);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0d0d0d;
+    margin-bottom: 8px;
+  }
+  .card-description {
+    font-size: 14px;
+    color: #5f5f5f;
+    line-height: 1.5;
+  }
+  .card-arrow {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ff7a03;
+  }
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid #eeeeee;
+    font-size: 14px;
+    color: #808080;
+  }
+  .footer a {
+    color: #ff7a03;
+    text-decoration: none;
+  }
+  .footer a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .header { padding: 32px 16px 24px; }
+    .container { padding: 24px 16px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .preview-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-brand">Humblytics</div>
+    <h1>Quiz Funnel: Client Preview</h1>
+    <p class="subtitle">Strategy documents for the "What's Your Website Optimization Score?" quiz funnel. Review each section below.</p>
+  </div>
+
+  <div class="container">
+    <div class="card-grid">
+      <a href="research.html" class="preview-card">
+        <span class="card-number">1</span>
+        <div class="card-title">Research Report</div>
+        <div class="card-description">Brand voice analysis, customer segments, competitive landscape, SEO keywords, and market intelligence for Humblytics.</div>
+        <span class="card-arrow">View Report</span>
+      </a>
+
+      <a href="email-sequences.html" class="preview-card">
+        <span class="card-number">2</span>
+        <div class="card-title">Email Sequences</div>
+        <div class="card-description">14 emails across 5 sequences: Welcome, Cold Nurture, Warm Activation, Hot Path, and Win-Back. Complete copy with dynamic placeholders.</div>
+        <span class="card-arrow">View Emails</span>
+      </a>
+
+      <a href="quiz-copy-explainer.html" class="preview-card">
+        <span class="card-number">3</span>
+        <div class="card-title">Quiz Copy Explainer</div>
+        <div class="card-description">Comprehensive breakdown of every copy decision: question rationale, answer psychology, scoring logic, email strategy, and persuasion techniques.</div>
+        <span class="card-arrow">View Explainer</span>
+      </a>
+
+      <a href="ways-to-grow.html" class="preview-card">
+        <span class="card-number">4</span>
+        <div class="card-title">Ways to Grow</div>
+        <div class="card-description">Included features (Lead Form, Custom Domain, Lead Intelligence Agent) and growth add-ons (DM Automation, Voice Agent, SMS, Additional Funnels).</div>
+        <span class="card-arrow">View Options</span>
+      </a>
+
+      <a href="ad-strategy.html" class="preview-card">
+        <span class="card-number">5</span>
+        <div class="card-title">Ad Strategy</div>
+        <div class="card-description">Google Ads (9 variations across 3 angles) and Facebook/Instagram Ads (9 hooks across 3 temperature levels). A/B testing recommendations and budget allocation.</div>
+        <span class="card-arrow">View Ads</span>
+      </a>
+
+      <a href="social-content.html" class="preview-card">
+        <span class="card-number">6</span>
+        <div class="card-title">Social Content</div>
+        <div class="card-description">4 content pillars, platform strategy for LinkedIn/Twitter/Instagram, and a complete 4-week content calendar with 20 post ideas.</div>
+        <span class="card-arrow">View Calendar</span>
+      </a>
+
+      <a href="sales-scripts.html" class="preview-card">
+        <span class="card-number">7</span>
+        <div class="card-title">Sales Scripts</div>
+        <div class="card-description">Conversation frameworks for Hot, Warm, and Cold quiz leads. Discovery questions, objection handling, and close scripts for each temperature level.</div>
+        <span class="card-arrow">View Scripts</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Humblytics Quiz Funnel | Generated January 2026</p>
+    <p><a href="https://humblytics.com">humblytics.com</a></p>
+  </div>
+</body>
+</html>

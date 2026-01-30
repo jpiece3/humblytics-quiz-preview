@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Scripts - Humblytics</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: #ffffff; color: #0d0d0d; line-height: 1.6; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+  .back-link { display: inline-block; font-size: 14px; color: #ff7a03; text-decoration: none; margin-bottom: 24px; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+  h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 16px; }
+  h3 { font-size: 20px; font-weight: 600; margin: 24px 0 12px; }
+  h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .subtitle { font-size: 18px; color: #5f5f5f; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid #eeeeee; margin: 40px 0; }
+  .temp-badge-lg { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 6px 14px; border-radius: 4px; margin-bottom: 12px; }
+  .badge-hot { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+  .badge-warm { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+  .badge-cold { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+  .script-section { background: #fafafa; border: 1px solid #eeeeee; border-radius: 8px; padding: 24px; margin-bottom: 16px; }
+  .script-section h4 { color: #ff7a03; margin-bottom: 12px; }
+  .script-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #808080; margin-bottom: 4px; }
+  .script-text { font-size: 15px; color: #383838; margin-bottom: 16px; line-height: 1.7; }
+  .script-text:last-child { margin-bottom: 0; }
+  .script-text em { color: #5f5f5f; font-style: italic; }
+  .discovery-list { list-style: none; padding: 0; margin: 8px 0 16px; }
+  .discovery-list li { padding: 8px 12px; border-left: 3px solid #ff7a03; background: rgba(255, 122, 3, 0.03); margin-bottom: 6px; font-size: 14px; color: #383838; border-radius: 0 4px 4px 0; }
+  .objection-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .objection-table th, .objection-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eeeeee; vertical-align: top; }
+  .objection-table th { font-weight: 600; background: #fafafa; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .objection-table td:first-child { font-weight: 600; color: #0d0d0d; white-space: nowrap; }
+  .highlight-box { background: rgba(255, 122, 3, 0.05); border-left: 3px solid #ff7a03; padding: 16px 20px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 15px; color: #383838; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .container { padding: 24px 16px; }
+    .script-section { padding: 16px; }
+    .objection-table td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">Back to Overview</a>
+  <h1>Sales Scripts</h1>
+  <p class="subtitle">Conversation frameworks for following up with quiz leads at each temperature level. Adapt tone and specifics to the individual's quiz profile.</p>
+
+  <!-- HOT LEAD SCRIPT -->
+  <h2>Script 1: High-Intent Lead</h2>
+  <span class="temp-badge-lg badge-hot">SCORE 80-100</span>
+  <p style="color:#5f5f5f;margin-bottom:20px;">These leads scored high, answered "yes" to switching, and likely manage multiple sites with sophisticated tools. They know what they need. Keep it fast.</p>
+
+  <div class="script-section">
+    <h4>Opening (15 seconds)</h4>
+    <div class="script-label">What to say</div>
+    <div class="script-text">"Hey [Name], this is Max from Humblytics. You took our Website Optimization Score quiz and scored [XX] out of 100. That's one of the highest scores we see. I wanted to quickly check in and see if there's anything specific you'd like help setting up."</div>
+    <div class="script-label">Why this works</div>
+    <div class="script-text"><em>Acknowledge their score immediately. High scorers feel validated. The offer to "help set up" assumes they're moving forward, which matches their intent level.</em></div>
+  </div>
+
+  <div class="script-section">
+    <h4>Discovery Questions (2-3 minutes)</h4>
+    <div class="script-label">Ask these in order</div>
+    <ul class="discovery-list">
+      <li>"What tools are you currently using for analytics and testing?"</li>
+      <li>"What's the biggest friction point with your current setup?"</li>
+      <li>"How many sites are you managing right now?"</li>
+      <li>"Are you running A/B tests currently? How often?"</li>
+      <li>"What would an ideal analytics setup look like for your team?"</li>
+    </ul>
+    <div class="script-label">Listen for</div>
+    <div class="script-text"><em>Tool names (GA4, Hotjar, Optimizely, VWO), monthly spend, developer dependency, site count, team size. These map directly to plan recommendations and cost-savings calculations.</em></div>
+  </div>
+
+  <div class="script-section">
+    <h4>Objection Handling</h4>
+    <div class="script-label">"I need to check with my team"</div>
+    <div class="script-text">"Totally understand. Would it be helpful if I sent you a quick comparison of your current stack vs. Humblytics? That way you have something concrete to share. And the free trial doesn't require a credit card, so your team could test it before committing."</div>
+    <div class="script-label">"I want to compare with [competitor]"</div>
+    <div class="script-text">"Makes sense. The main thing to look at is whether they combine analytics, heatmaps, and A/B testing in one platform. Most tools do one or two, but not all three. And check if they require cookies. That's a big data accuracy difference."</div>
+  </div>
+
+  <div class="script-section">
+    <h4>Close</h4>
+    <div class="script-text">"Based on what you've told me, the [Business/Scale] plan at [$79/$279]/month would cover everything you need. That replaces [tools they mentioned], which is saving you roughly $[X] per month. Want me to set you up with a free trial so you can test it with your team this week? No credit card needed."</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- WARM LEAD SCRIPT -->
+  <h2>Script 2: Evaluating Lead</h2>
+  <span class="temp-badge-lg badge-warm">SCORE 50-79</span>
+  <p style="color:#5f5f5f;margin-bottom:20px;">These leads are interested but still comparing options. They need education, social proof, and a clear reason to choose Humblytics. Take more time building the case.</p>
+
+  <div class="script-section">
+    <h4>Opening (20 seconds)</h4>
+    <div class="script-label">What to say</div>
+    <div class="script-text">"Hey [Name], this is Max from Humblytics. You took our Website Optimization Score quiz recently and I noticed you're a [profile_name]. I work with a lot of teams in a similar position and wanted to see if any of the quiz insights resonated with you."</div>
+    <div class="script-label">Why this works</div>
+    <div class="script-text"><em>Reference their profile, not their score (warm leads may feel mid-range scores are underwhelming). Using "I work with a lot of teams in a similar position" establishes authority and normalizes their situation.</em></div>
+  </div>
+
+  <div class="script-section">
+    <h4>Discovery Questions (3-5 minutes)</h4>
+    <div class="script-label">Ask these to understand their situation</div>
+    <ul class="discovery-list">
+      <li>"What stood out to you most about your quiz results?"</li>
+      <li>"What are you using for analytics right now?"</li>
+      <li>"When was the last time you ran an A/B test on your website?"</li>
+      <li>"What's the biggest thing you wish you knew about your website visitors?"</li>
+      <li>"Have you looked at any other tools recently?"</li>
+    </ul>
+    <div class="script-label">Listen for</div>
+    <div class="script-text"><em>Level of analytics sophistication, specific frustrations, competitor tools they've evaluated, budget sensitivity, and whether they have developer resources. Warm leads often express frustration with GA4 complexity.</em></div>
+  </div>
+
+  <div class="script-section">
+    <h4>Proof Points to Share</h4>
+    <div class="script-label">Match to their situation</div>
+    <div class="script-text">
+      <strong>If they mention GA4 frustration:</strong> "A lot of teams tell us the same thing. GA4 has 400+ reports but doesn't tell you what to change. Our dashboard shows you exactly where visitors click, scroll, and drop off. Then you can test a fix in 60 seconds."<br><br>
+      <strong>If they mention developer dependency:</strong> "That's the number one blocker we hear. Our visual editor lets you swap headlines, images, and CTAs without any code. Andrew's team at Dedication Agents increased conversion rates 28% using it."<br><br>
+      <strong>If they mention cost:</strong> "Totally get it. ToForm's founder Norbi was in the same position. He went from 2% to 8% conversion in three months. The ROI on $79/month was massive."
+    </div>
+  </div>
+
+  <div class="script-section">
+    <h4>Nurture Path</h4>
+    <div class="script-text">"I know you're still evaluating, so no pressure at all. Would it be helpful if I sent you a quick product walkthrough video? It's 3 minutes and shows exactly how the platform works. And if you want to test it yourself, there's a free trial with no credit card required."</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- COLD LEAD SCRIPT -->
+  <h2>Script 3: Problem-Aware Lead</h2>
+  <span class="temp-badge-lg badge-cold">SCORE 0-49</span>
+  <p style="color:#5f5f5f;margin-bottom:20px;">These leads are early-stage. They took the quiz out of curiosity, not buying intent. They need education, not a sales pitch. Play the long game.</p>
+
+  <div class="script-section">
+    <h4>Opening (15 seconds)</h4>
+    <div class="script-label">What to say</div>
+    <div class="script-text">"Hey [Name], this is Max from Humblytics. You took our Website Optimization Score quiz and I wanted to check in. Not to sell you anything. I'm genuinely curious whether the quiz gave you any useful insights about your website."</div>
+    <div class="script-label">Why this works</div>
+    <div class="script-text"><em>"Not to sell you anything" disarms resistance immediately. Cold leads expect a pitch and will shut down if they get one. Opening with curiosity about their experience builds rapport.</em></div>
+  </div>
+
+  <div class="script-section">
+    <h4>Education Focus (3-5 minutes)</h4>
+    <div class="script-label">Guide the conversation toward awareness</div>
+    <ul class="discovery-list">
+      <li>"Did anything about your quiz results surprise you?"</li>
+      <li>"Do you currently track anything on your website? Even basic stuff like traffic?"</li>
+      <li>"When you make changes to your website, how do you know if they worked?"</li>
+      <li>"What's the main goal of your website right now? Leads? Sales? Bookings?"</li>
+    </ul>
+    <div class="script-label">Educate, don't sell</div>
+    <div class="script-text">
+      <strong>If they don't track anything:</strong> "That's more common than you'd think. The simplest first step is knowing which pages people actually look at and where they leave. Just that alone can reveal something actionable."<br><br>
+      <strong>If they use GA4 but don't check it:</strong> "GA4 is powerful but it's designed for analysts, not marketers. There are tools that show you the same insights in a much simpler way. When you're ready, I can point you in the right direction."<br><br>
+      <strong>If they seem overwhelmed:</strong> "Totally get it. Analytics can feel like a huge topic. The simplest thing I'd recommend: install a heatmap on your most important page. Just see where people click. That single piece of data is more actionable than any traffic report."
+    </div>
+  </div>
+
+  <div class="script-section">
+    <h4>Long-Game Approach</h4>
+    <div class="script-text">"I'm going to send you a resource that breaks down the 10 most common website optimization mistakes. It's not about our product. It's just genuinely useful. If you ever want to chat about what's on your website, just reply to that email. No pressure, no timeline."</div>
+    <div class="script-label">Why this works</div>
+    <div class="script-text"><em>Cold leads convert on the second or third touch, not the first. By providing genuine value (the checklist) without pushing a sale, you build trust. When they're ready to buy (weeks or months later), Humblytics is the first name they think of.</em></div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- COMMON OBJECTIONS TABLE -->
+  <h2>Common Objections</h2>
+  <p style="color:#5f5f5f;margin-bottom:20px;">Framework for handling the four most frequent objections across all temperature levels.</p>
+
+  <table class="objection-table">
+    <thead>
+      <tr><th>Objection</th><th>Response Framework</th><th>Key Data Points</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"Too expensive"</td>
+        <td>Reframe as cost comparison, not absolute price. "What are you currently spending across analytics, heatmaps, and testing tools? Most teams pay $200-400/month for those separately. Humblytics replaces all three for $79/month. The Plus plan starts at $19/month if you want to start smaller." If they have no tools: "The cost of not knowing what's happening on your website is higher than $19/month. One insight from a heatmap can save you months of guessing."</td>
+        <td>$200-400/mo typical stack cost. $1,500-4,000+ annual savings. Plus plan $19/mo. Business $79/mo. 7-day free trial, no CC.</td>
+      </tr>
+      <tr>
+        <td>"Need to think about it"</td>
+        <td>Validate and create a next step. "Completely understand. Would it be helpful to try the free trial so you can see actual data from your own website? Sometimes seeing your own heatmap is the thing that clicks. There's no credit card required and no commitment. I'll follow up in a week to see what you found." This removes the "thinking" by replacing it with "experiencing."</td>
+        <td>7-day free trial. No credit card. 5-minute setup. First data in minutes. Follow up in 1 week.</td>
+      </tr>
+      <tr>
+        <td>"We're looking at [competitor]"</td>
+        <td>Don't trash the competitor. Ask what they're comparing. "Good to evaluate options. What specific features are you comparing? The main things to check: does it combine analytics, heatmaps, AND A/B testing in one platform? Does it require cookies? And what's the monthly cost for equivalent features?" Most competitors do one or two things well, not all three. And very few are cookieless.</td>
+        <td>Humblytics = analytics + heatmaps + A/B testing + funnels. Only privacy-first tool with full CRO. VWO starts at $4,308/mo for enterprise. Hotjar $739/mo for growth. Optimizely $3,000+/mo.</td>
+      </tr>
+      <tr>
+        <td>"Not the right time"</td>
+        <td>Agree and plant a seed. "Totally fair. Timing matters. Just so you know, every day your website runs without optimization data is a day you're making decisions on assumptions. When the timing is right, the free trial is there. I'll send you one resource that might be useful in the meantime. No follow-up pressure." Send the optimization checklist. Add to 30-day re-engagement sequence.</td>
+        <td>Free optimization checklist. 30-day check-in email. Every day without data = decisions based on assumptions.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box" style="margin-top:32px;">
+    <strong>Key principle across all scripts:</strong> Never push harder than the lead's intent level. Hot leads want speed and clarity. Warm leads want proof and comparison. Cold leads want education and zero pressure. Matching your intensity to their readiness is the fastest path to conversion at every stage.
+  </div>
+</div>
+</body>
+</html>
